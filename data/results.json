@@ -1,74 +1,18 @@
 {
- "updated": "2026-12-03T18:30:00Z",
- "source": "VAVEL snapshot (first build)",
+ "updated": "2026-12-04T10:42:46Z",
+ "source": "football-data.org",
  "matches": [
   {
    "md": 1,
-   "date": null,
-   "home": "Fulham",
-   "away": "Chelsea",
-   "hg": 2,
-   "ag": 3
-  },
-  {
-   "md": 1,
-   "date": null,
-   "home": "Newcastle",
-   "away": "Liverpool",
-   "hg": 2,
-   "ag": 2
-  },
-  {
-   "md": 1,
-   "date": null,
-   "home": "Brighton",
-   "away": "Aston Villa",
-   "hg": 4,
-   "ag": 0
-  },
-  {
-   "md": 1,
-   "date": null,
-   "home": "Man City",
-   "away": "Bournemouth",
-   "hg": 2,
-   "ag": 1
-  },
-  {
-   "md": 1,
-   "date": null,
-   "home": "Brentford",
-   "away": "Tottenham",
+   "date": "2026-08-21T19:00:00Z",
+   "home": "Arsenal",
+   "away": "Coventry",
    "hg": 3,
    "ag": 0
   },
   {
    "md": 1,
-   "date": null,
-   "home": "Everton",
-   "away": "Crystal Palace",
-   "hg": 2,
-   "ag": 0
-  },
-  {
-   "md": 1,
-   "date": null,
-   "home": "Ipswich",
-   "away": "Sunderland",
-   "hg": 2,
-   "ag": 1
-  },
-  {
-   "md": 1,
-   "date": null,
-   "home": "Nottm Forest",
-   "away": "Leeds",
-   "hg": 0,
-   "ag": 1
-  },
-  {
-   "md": 1,
-   "date": null,
+   "date": "2026-08-22T11:30:00Z",
    "home": "Hull",
    "away": "Man Utd",
    "hg": 2,
@@ -76,79 +20,79 @@
   },
   {
    "md": 1,
-   "date": null,
-   "home": "Arsenal",
-   "away": "Coventry",
+   "date": "2026-08-22T14:00:00Z",
+   "home": "Ipswich",
+   "away": "Sunderland",
+   "hg": 2,
+   "ag": 1
+  },
+  {
+   "md": 1,
+   "date": "2026-08-22T14:00:00Z",
+   "home": "Nottm Forest",
+   "away": "Leeds",
+   "hg": 0,
+   "ag": 1
+  },
+  {
+   "md": 1,
+   "date": "2026-08-22T14:00:00Z",
+   "home": "Everton",
+   "away": "Crystal Palace",
+   "hg": 2,
+   "ag": 0
+  },
+  {
+   "md": 1,
+   "date": "2026-08-22T16:30:00Z",
+   "home": "Brentford",
+   "away": "Tottenham",
    "hg": 3,
    "ag": 0
   },
   {
-   "md": 2,
-   "date": null,
-   "home": "Aston Villa",
-   "away": "Arsenal",
-   "hg": 0,
+   "md": 1,
+   "date": "2026-08-23T13:00:00Z",
+   "home": "Man City",
+   "away": "Bournemouth",
+   "hg": 2,
    "ag": 1
   },
   {
-   "md": 2,
-   "date": null,
-   "home": "Man Utd",
-   "away": "Ipswich",
-   "hg": 5,
+   "md": 1,
+   "date": "2026-08-23T13:00:00Z",
+   "home": "Brighton",
+   "away": "Aston Villa",
+   "hg": 4,
+   "ag": 0
+  },
+  {
+   "md": 1,
+   "date": "2026-08-23T15:30:00Z",
+   "home": "Newcastle",
+   "away": "Liverpool",
+   "hg": 2,
    "ag": 2
   },
   {
-   "md": 2,
-   "date": null,
-   "home": "Chelsea",
-   "away": "Brighton",
-   "hg": 4,
+   "md": 1,
+   "date": "2026-08-24T19:00:00Z",
+   "home": "Fulham",
+   "away": "Chelsea",
+   "hg": 2,
    "ag": 3
   },
   {
    "md": 2,
-   "date": null,
-   "home": "Leeds",
-   "away": "Brentford",
+   "date": "2026-08-28T19:00:00Z",
+   "home": "Crystal Palace",
+   "away": "Man City",
    "hg": 1,
-   "ag": 1
+   "ag": 4
   },
   {
    "md": 2,
-   "date": null,
-   "home": "Sunderland",
-   "away": "Fulham",
-   "hg": 1,
-   "ag": 0
-  },
-  {
-   "md": 2,
-   "date": null,
-   "home": "Tottenham",
-   "away": "Newcastle",
-   "hg": 0,
-   "ag": 2
-  },
-  {
-   "md": 2,
-   "date": null,
-   "home": "Bournemouth",
-   "away": "Everton",
-   "hg": 1,
-   "ag": 1
-  },
-  {
-   "md": 2,
-   "date": null,
-   "home": "Coventry",
-   "away": "Hull",
-   "hg": 0,
-   "ag": 1
-  },
-  {
-   "md": 2,
-   "date": null,
+   "date": "2026-08-29T11:30:00Z",
    "home": "Liverpool",
    "away": "Nottm Forest",
    "hg": 2,
@@ -156,79 +100,79 @@
   },
   {
    "md": 2,
-   "date": null,
-   "home": "Crystal Palace",
-   "away": "Man City",
+   "date": "2026-08-29T14:00:00Z",
+   "home": "Bournemouth",
+   "away": "Everton",
    "hg": 1,
-   "ag": 4
+   "ag": 1
   },
   {
-   "md": 3,
-   "date": null,
-   "home": "Arsenal",
-   "away": "Chelsea",
-   "hg": 2,
+   "md": 2,
+   "date": "2026-08-29T14:00:00Z",
+   "home": "Coventry",
+   "away": "Hull",
+   "hg": 0,
+   "ag": 1
+  },
+  {
+   "md": 2,
+   "date": "2026-08-29T16:30:00Z",
+   "home": "Tottenham",
+   "away": "Newcastle",
+   "hg": 0,
+   "ag": 2
+  },
+  {
+   "md": 2,
+   "date": "2026-08-30T13:00:00Z",
+   "home": "Sunderland",
+   "away": "Fulham",
+   "hg": 1,
+   "ag": 0
+  },
+  {
+   "md": 2,
+   "date": "2026-08-30T13:00:00Z",
+   "home": "Chelsea",
+   "away": "Brighton",
+   "hg": 4,
+   "ag": 3
+  },
+  {
+   "md": 2,
+   "date": "2026-08-30T13:00:00Z",
+   "home": "Leeds",
+   "away": "Brentford",
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "md": 2,
+   "date": "2026-08-30T15:30:00Z",
+   "home": "Man Utd",
+   "away": "Ipswich",
+   "hg": 5,
+   "ag": 2
+  },
+  {
+   "md": 2,
+   "date": "2026-08-31T19:00:00Z",
+   "home": "Aston Villa",
+   "away": "Arsenal",
+   "hg": 0,
    "ag": 1
   },
   {
    "md": 3,
-   "date": null,
-   "home": "Everton",
-   "away": "Man Utd",
-   "hg": 2,
+   "date": "2026-09-04T19:00:00Z",
+   "home": "Ipswich",
+   "away": "Liverpool",
+   "hg": 0,
    "ag": 2
   },
   {
    "md": 3,
-   "date": null,
-   "home": "Hull",
-   "away": "Aston Villa",
-   "hg": 0,
-   "ag": 0
-  },
-  {
-   "md": 3,
-   "date": null,
-   "home": "Brentford",
-   "away": "Sunderland",
-   "hg": 1,
-   "ag": 1
-  },
-  {
-   "md": 3,
-   "date": null,
-   "home": "Brighton",
-   "away": "Leeds",
-   "hg": 1,
-   "ag": 1
-  },
-  {
-   "md": 3,
-   "date": null,
-   "home": "Fulham",
-   "away": "Crystal Palace",
-   "hg": 2,
-   "ag": 3
-  },
-  {
-   "md": 3,
-   "date": null,
-   "home": "Man City",
-   "away": "Coventry",
-   "hg": 1,
-   "ag": 0
-  },
-  {
-   "md": 3,
-   "date": null,
-   "home": "Nottm Forest",
-   "away": "Tottenham",
-   "hg": 0,
-   "ag": 0
-  },
-  {
-   "md": 3,
-   "date": null,
+   "date": "2026-09-05T11:30:00Z",
    "home": "Newcastle",
    "away": "Bournemouth",
    "hg": 2,
@@ -236,31 +180,127 @@
   },
   {
    "md": 3,
-   "date": null,
-   "home": "Ipswich",
-   "away": "Liverpool",
+   "date": "2026-09-05T14:00:00Z",
+   "home": "Nottm Forest",
+   "away": "Tottenham",
+   "hg": 0,
+   "ag": 0
+  },
+  {
+   "md": 3,
+   "date": "2026-09-05T14:00:00Z",
+   "home": "Man City",
+   "away": "Coventry",
+   "hg": 1,
+   "ag": 0
+  },
+  {
+   "md": 3,
+   "date": "2026-09-05T14:00:00Z",
+   "home": "Brighton",
+   "away": "Leeds",
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "md": 3,
+   "date": "2026-09-05T14:00:00Z",
+   "home": "Brentford",
+   "away": "Sunderland",
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "md": 3,
+   "date": "2026-09-05T14:00:00Z",
+   "home": "Fulham",
+   "away": "Crystal Palace",
+   "hg": 2,
+   "ag": 3
+  },
+  {
+   "md": 3,
+   "date": "2026-09-05T16:30:00Z",
+   "home": "Hull",
+   "away": "Aston Villa",
+   "hg": 0,
+   "ag": 0
+  },
+  {
+   "md": 3,
+   "date": "2026-09-06T13:00:00Z",
+   "home": "Everton",
+   "away": "Man Utd",
+   "hg": 2,
+   "ag": 2
+  },
+  {
+   "md": 3,
+   "date": "2026-09-06T15:30:00Z",
+   "home": "Arsenal",
+   "away": "Chelsea",
+   "hg": 2,
+   "ag": 1
+  },
+  {
+   "md": 4,
+   "date": "2026-09-12T14:00:00Z",
+   "home": "Crystal Palace",
+   "away": "Ipswich",
+   "hg": 2,
+   "ag": 3
+  },
+  {
+   "md": 4,
+   "date": "2026-09-12T14:00:00Z",
+   "home": "Liverpool",
+   "away": "Fulham",
+   "hg": 0,
+   "ag": 0
+  },
+  {
+   "md": 4,
+   "date": "2026-09-12T14:00:00Z",
+   "home": "Aston Villa",
+   "away": "Nottm Forest",
+   "hg": 1,
+   "ag": 2
+  },
+  {
+   "md": 4,
+   "date": "2026-09-12T14:00:00Z",
+   "home": "Bournemouth",
+   "away": "Brentford",
+   "hg": 2,
+   "ag": 2
+  },
+  {
+   "md": 4,
+   "date": "2026-09-12T14:00:00Z",
+   "home": "Chelsea",
+   "away": "Hull",
+   "hg": 2,
+   "ag": 2
+  },
+  {
+   "md": 4,
+   "date": "2026-09-12T16:30:00Z",
+   "home": "Tottenham",
+   "away": "Everton",
+   "hg": 0,
+   "ag": 0
+  },
+  {
+   "md": 4,
+   "date": "2026-09-12T19:00:00Z",
+   "home": "Sunderland",
+   "away": "Arsenal",
    "hg": 0,
    "ag": 2
   },
   {
    "md": 4,
-   "date": null,
-   "home": "Leeds",
-   "away": "Newcastle",
-   "hg": 4,
-   "ag": 1
-  },
-  {
-   "md": 4,
-   "date": null,
-   "home": "Man Utd",
-   "away": "Man City",
-   "hg": 0,
-   "ag": 1
-  },
-  {
-   "md": 4,
-   "date": null,
+   "date": "2026-09-13T13:00:00Z",
    "home": "Coventry",
    "away": "Brighton",
    "hg": 0,
@@ -268,71 +308,71 @@
   },
   {
    "md": 4,
-   "date": null,
-   "home": "Sunderland",
-   "away": "Arsenal",
+   "date": "2026-09-13T15:30:00Z",
+   "home": "Man Utd",
+   "away": "Man City",
    "hg": 0,
-   "ag": 2
+   "ag": 1
   },
   {
    "md": 4,
-   "date": null,
-   "home": "Tottenham",
-   "away": "Everton",
-   "hg": 0,
-   "ag": 0
-  },
-  {
-   "md": 4,
-   "date": null,
-   "home": "Bournemouth",
-   "away": "Brentford",
-   "hg": 2,
-   "ag": 2
-  },
-  {
-   "md": 4,
-   "date": null,
-   "home": "Aston Villa",
-   "away": "Nottm Forest",
-   "hg": 1,
-   "ag": 2
-  },
-  {
-   "md": 4,
-   "date": null,
-   "home": "Chelsea",
-   "away": "Hull",
-   "hg": 2,
-   "ag": 2
-  },
-  {
-   "md": 4,
-   "date": null,
-   "home": "Crystal Palace",
-   "away": "Ipswich",
-   "hg": 2,
-   "ag": 3
-  },
-  {
-   "md": 4,
-   "date": null,
-   "home": "Liverpool",
-   "away": "Fulham",
-   "hg": 0,
-   "ag": 0
-  },
-  {
-   "md": 5,
-   "date": null,
-   "home": "Fulham",
-   "away": "Man Utd",
-   "hg": 1,
+   "date": "2026-09-14T19:00:00Z",
+   "home": "Leeds",
+   "away": "Newcastle",
+   "hg": 4,
    "ag": 1
   },
   {
    "md": 5,
-   "date": null,
+   "date": "2026-09-18T19:00:00Z",
+   "home": "Brentford",
+   "away": "Chelsea",
+   "hg": 3,
+   "ag": 0
+  },
+  {
+   "md": 5,
+   "date": "2026-09-19T11:30:00Z",
+   "home": "Tottenham",
+   "away": "Aston Villa",
+   "hg": 2,
+   "ag": 3
+  },
+  {
+   "md": 5,
+   "date": "2026-09-19T14:00:00Z",
+   "home": "Everton",
+   "away": "Ipswich",
+   "hg": 1,
+   "ag": 0
+  },
+  {
+   "md": 5,
+   "date": "2026-09-19T14:00:00Z",
+   "home": "Brighton",
+   "away": "Arsenal",
+   "hg": 3,
+   "ag": 0
+  },
+  {
+   "md": 5,
+   "date": "2026-09-19T14:00:00Z",
+   "home": "Newcastle",
+   "away": "Hull",
+   "hg": 2,
+   "ag": 1
+  },
+  {
+   "md": 5,
+   "date": "2026-09-19T16:30:00Z",
+   "home": "Nottm Forest",
+   "away": "Coventry",
+   "hg": 0,
+   "ag": 1
+  },
+  {
+   "md": 5,
+   "date": "2026-09-20T13:00:00Z",
    "home": "Bournemouth",
    "away": "Liverpool",
    "hg": 0,
@@ -340,7 +380,7 @@
   },
   {
    "md": 5,
-   "date": null,
+   "date": "2026-09-20T13:00:00Z",
    "home": "Leeds",
    "away": "Crystal Palace",
    "hg": 0,
@@ -348,7 +388,7 @@
   },
   {
    "md": 5,
-   "date": null,
+   "date": "2026-09-20T13:00:00Z",
    "home": "Man City",
    "away": "Sunderland",
    "hg": 5,
@@ -356,103 +396,31 @@
   },
   {
    "md": 5,
-   "date": null,
-   "home": "Nottm Forest",
-   "away": "Coventry",
-   "hg": 0,
-   "ag": 1
-  },
-  {
-   "md": 5,
-   "date": null,
-   "home": "Brighton",
-   "away": "Arsenal",
-   "hg": 3,
-   "ag": 0
-  },
-  {
-   "md": 5,
-   "date": null,
-   "home": "Everton",
-   "away": "Ipswich",
-   "hg": 1,
-   "ag": 0
-  },
-  {
-   "md": 5,
-   "date": null,
-   "home": "Newcastle",
-   "away": "Hull",
-   "hg": 2,
-   "ag": 1
-  },
-  {
-   "md": 5,
-   "date": null,
-   "home": "Tottenham",
-   "away": "Aston Villa",
-   "hg": 2,
-   "ag": 3
-  },
-  {
-   "md": 5,
-   "date": null,
-   "home": "Brentford",
-   "away": "Chelsea",
-   "hg": 3,
-   "ag": 0
-  },
-  {
-   "md": 6,
-   "date": null,
-   "home": "Coventry",
-   "away": "Newcastle",
-   "hg": 4,
-   "ag": 1
-  },
-  {
-   "md": 6,
-   "date": null,
-   "home": "Liverpool",
-   "away": "Man City",
-   "hg": 0,
-   "ag": 3
-  },
-  {
-   "md": 6,
-   "date": null,
-   "home": "Crystal Palace",
-   "away": "Nottm Forest",
-   "hg": 3,
-   "ag": 1
-  },
-  {
-   "md": 6,
-   "date": null,
-   "home": "Hull",
-   "away": "Everton",
-   "hg": 2,
-   "ag": 2
-  },
-  {
-   "md": 6,
-   "date": null,
-   "home": "Man Utd",
-   "away": "Tottenham",
+   "date": "2026-09-20T15:30:00Z",
+   "home": "Fulham",
+   "away": "Man Utd",
    "hg": 1,
    "ag": 1
   },
   {
    "md": 6,
-   "date": null,
-   "home": "Aston Villa",
-   "away": "Brentford",
+   "date": "2026-10-10T11:30:00Z",
+   "home": "Arsenal",
+   "away": "Leeds",
    "hg": 2,
+   "ag": 1
+  },
+  {
+   "md": 6,
+   "date": "2026-10-10T14:00:00Z",
+   "home": "Sunderland",
+   "away": "Brighton",
+   "hg": 0,
    "ag": 2
   },
   {
    "md": 6,
-   "date": null,
+   "date": "2026-10-10T14:00:00Z",
    "home": "Chelsea",
    "away": "Bournemouth",
    "hg": 5,
@@ -460,7 +428,7 @@
   },
   {
    "md": 6,
-   "date": null,
+   "date": "2026-10-10T14:00:00Z",
    "home": "Ipswich",
    "away": "Fulham",
    "hg": 2,
@@ -468,39 +436,95 @@
   },
   {
    "md": 6,
-   "date": null,
-   "home": "Sunderland",
-   "away": "Brighton",
-   "hg": 0,
+   "date": "2026-10-10T14:00:00Z",
+   "home": "Aston Villa",
+   "away": "Brentford",
+   "hg": 2,
    "ag": 2
   },
   {
    "md": 6,
-   "date": null,
-   "home": "Arsenal",
-   "away": "Leeds",
-   "hg": 2,
+   "date": "2026-10-10T16:30:00Z",
+   "home": "Man Utd",
+   "away": "Tottenham",
+   "hg": 1,
    "ag": 1
   },
   {
-   "md": 7,
-   "date": null,
-   "home": "Tottenham",
-   "away": "Coventry",
+   "md": 6,
+   "date": "2026-10-11T13:00:00Z",
+   "home": "Hull",
+   "away": "Everton",
+   "hg": 2,
+   "ag": 2
+  },
+  {
+   "md": 6,
+   "date": "2026-10-11T13:00:00Z",
+   "home": "Crystal Palace",
+   "away": "Nottm Forest",
    "hg": 3,
    "ag": 1
   },
   {
+   "md": 6,
+   "date": "2026-10-11T15:30:00Z",
+   "home": "Liverpool",
+   "away": "Man City",
+   "hg": 0,
+   "ag": 3
+  },
+  {
+   "md": 6,
+   "date": "2026-10-12T19:00:00Z",
+   "home": "Coventry",
+   "away": "Newcastle",
+   "hg": 4,
+   "ag": 1
+  },
+  {
    "md": 7,
-   "date": null,
-   "home": "Nottm Forest",
-   "away": "Arsenal",
+   "date": "2026-10-17T11:30:00Z",
+   "home": "Everton",
+   "away": "Chelsea",
+   "hg": 0,
+   "ag": 2
+  },
+  {
+   "md": 7,
+   "date": "2026-10-17T14:00:00Z",
+   "home": "Fulham",
+   "away": "Hull",
+   "hg": 1,
+   "ag": 0
+  },
+  {
+   "md": 7,
+   "date": "2026-10-17T14:00:00Z",
+   "home": "Man City",
+   "away": "Ipswich",
+   "hg": 3,
+   "ag": 2
+  },
+  {
+   "md": 7,
+   "date": "2026-10-17T14:00:00Z",
+   "home": "Brentford",
+   "away": "Liverpool",
+   "hg": 1,
+   "ag": 2
+  },
+  {
+   "md": 7,
+   "date": "2026-10-17T16:30:00Z",
+   "home": "Newcastle",
+   "away": "Aston Villa",
    "hg": 0,
    "ag": 1
   },
   {
    "md": 7,
-   "date": null,
+   "date": "2026-10-18T13:00:00Z",
    "home": "Bournemouth",
    "away": "Sunderland",
    "hg": 2,
@@ -508,7 +532,15 @@
   },
   {
    "md": 7,
-   "date": null,
+   "date": "2026-10-18T13:00:00Z",
+   "home": "Leeds",
+   "away": "Man Utd",
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "md": 7,
+   "date": "2026-10-18T13:00:00Z",
    "home": "Brighton",
    "away": "Crystal Palace",
    "hg": 5,
@@ -516,119 +548,31 @@
   },
   {
    "md": 7,
-   "date": null,
-   "home": "Leeds",
-   "away": "Man Utd",
-   "hg": 1,
-   "ag": 1
-  },
-  {
-   "md": 7,
-   "date": null,
-   "home": "Newcastle",
-   "away": "Aston Villa",
+   "date": "2026-10-18T15:30:00Z",
+   "home": "Nottm Forest",
+   "away": "Arsenal",
    "hg": 0,
    "ag": 1
   },
   {
    "md": 7,
-   "date": null,
-   "home": "Brentford",
-   "away": "Liverpool",
-   "hg": 1,
-   "ag": 2
-  },
-  {
-   "md": 7,
-   "date": null,
-   "home": "Fulham",
-   "away": "Hull",
-   "hg": 1,
-   "ag": 0
-  },
-  {
-   "md": 7,
-   "date": null,
-   "home": "Man City",
-   "away": "Ipswich",
+   "date": "2026-10-19T19:00:00Z",
+   "home": "Tottenham",
+   "away": "Coventry",
    "hg": 3,
-   "ag": 2
-  },
-  {
-   "md": 7,
-   "date": null,
-   "home": "Everton",
-   "away": "Chelsea",
-   "hg": 0,
-   "ag": 2
+   "ag": 1
   },
   {
    "md": 8,
-   "date": null,
-   "home": "Sunderland",
-   "away": "Leeds",
-   "hg": 0,
-   "ag": 0
-  },
-  {
-   "md": 8,
-   "date": null,
-   "home": "Crystal Palace",
-   "away": "Newcastle",
-   "hg": 0,
-   "ag": 2
-  },
-  {
-   "md": 8,
-   "date": null,
-   "home": "Hull",
-   "away": "Brentford",
+   "date": "2026-10-23T19:00:00Z",
+   "home": "Ipswich",
+   "away": "Nottm Forest",
    "hg": 1,
    "ag": 1
   },
   {
    "md": 8,
-   "date": null,
-   "home": "Liverpool",
-   "away": "Brighton",
-   "hg": 2,
-   "ag": 0
-  },
-  {
-   "md": 8,
-   "date": null,
-   "home": "Man Utd",
-   "away": "Bournemouth",
-   "hg": 0,
-   "ag": 3
-  },
-  {
-   "md": 8,
-   "date": null,
-   "home": "Chelsea",
-   "away": "Tottenham",
-   "hg": 0,
-   "ag": 2
-  },
-  {
-   "md": 8,
-   "date": null,
-   "home": "Arsenal",
-   "away": "Everton",
-   "hg": 2,
-   "ag": 0
-  },
-  {
-   "md": 8,
-   "date": null,
-   "home": "Coventry",
-   "away": "Fulham",
-   "hg": 0,
-   "ag": 1
-  },
-  {
-   "md": 8,
-   "date": null,
+   "date": "2026-10-24T11:30:00Z",
    "home": "Aston Villa",
    "away": "Man City",
    "hg": 2,
@@ -636,39 +580,119 @@
   },
   {
    "md": 8,
-   "date": null,
-   "home": "Ipswich",
-   "away": "Nottm Forest",
-   "hg": 1,
-   "ag": 1
-  },
-  {
-   "md": 9,
-   "date": null,
-   "home": "Newcastle",
+   "date": "2026-10-24T14:00:00Z",
+   "home": "Arsenal",
    "away": "Everton",
-   "hg": 0,
-   "ag": 1
+   "hg": 2,
+   "ag": 0
   },
   {
-   "md": 9,
-   "date": null,
-   "home": "Liverpool",
-   "away": "Arsenal",
-   "hg": 0,
-   "ag": 1
-  },
-  {
-   "md": 9,
-   "date": null,
-   "home": "Aston Villa",
+   "md": 8,
+   "date": "2026-10-24T14:00:00Z",
+   "home": "Coventry",
    "away": "Fulham",
+   "hg": 0,
+   "ag": 1
+  },
+  {
+   "md": 8,
+   "date": "2026-10-24T16:30:00Z",
+   "home": "Chelsea",
+   "away": "Tottenham",
+   "hg": 0,
+   "ag": 2
+  },
+  {
+   "md": 8,
+   "date": "2026-10-25T14:00:00Z",
+   "home": "Liverpool",
+   "away": "Brighton",
+   "hg": 2,
+   "ag": 0
+  },
+  {
+   "md": 8,
+   "date": "2026-10-25T14:00:00Z",
+   "home": "Crystal Palace",
+   "away": "Newcastle",
+   "hg": 0,
+   "ag": 2
+  },
+  {
+   "md": 8,
+   "date": "2026-10-25T14:00:00Z",
+   "home": "Man Utd",
+   "away": "Bournemouth",
+   "hg": 0,
+   "ag": 3
+  },
+  {
+   "md": 8,
+   "date": "2026-10-25T14:00:00Z",
+   "home": "Hull",
+   "away": "Brentford",
    "hg": 1,
    "ag": 1
   },
   {
+   "md": 8,
+   "date": "2026-10-25T16:30:00Z",
+   "home": "Sunderland",
+   "away": "Leeds",
+   "hg": 0,
+   "ag": 0
+  },
+  {
    "md": 9,
-   "date": null,
+   "date": "2026-10-31T12:30:00Z",
+   "home": "Chelsea",
+   "away": "Man Utd",
+   "hg": 2,
+   "ag": 0
+  },
+  {
+   "md": 9,
+   "date": "2026-10-31T15:00:00Z",
+   "home": "Man City",
+   "away": "Brighton",
+   "hg": 0,
+   "ag": 1
+  },
+  {
+   "md": 9,
+   "date": "2026-10-31T15:00:00Z",
+   "home": "Bournemouth",
+   "away": "Leeds",
+   "hg": 2,
+   "ag": 0
+  },
+  {
+   "md": 9,
+   "date": "2026-10-31T15:00:00Z",
+   "home": "Coventry",
+   "away": "Sunderland",
+   "hg": 3,
+   "ag": 1
+  },
+  {
+   "md": 9,
+   "date": "2026-10-31T15:00:00Z",
+   "home": "Hull",
+   "away": "Ipswich",
+   "hg": 2,
+   "ag": 2
+  },
+  {
+   "md": 9,
+   "date": "2026-10-31T15:00:00Z",
+   "home": "Brentford",
+   "away": "Nottm Forest",
+   "hg": 2,
+   "ag": 0
+  },
+  {
+   "md": 9,
+   "date": "2026-10-31T17:30:00Z",
    "home": "Tottenham",
    "away": "Crystal Palace",
    "hg": 2,
@@ -676,119 +700,39 @@
   },
   {
    "md": 9,
-   "date": null,
-   "home": "Bournemouth",
-   "away": "Leeds",
-   "hg": 2,
-   "ag": 0
-  },
-  {
-   "md": 9,
-   "date": null,
-   "home": "Brentford",
-   "away": "Nottm Forest",
-   "hg": 2,
-   "ag": 0
-  },
-  {
-   "md": 9,
-   "date": null,
-   "home": "Coventry",
-   "away": "Sunderland",
-   "hg": 3,
+   "date": "2026-10-31T20:00:00Z",
+   "home": "Aston Villa",
+   "away": "Fulham",
+   "hg": 1,
    "ag": 1
   },
   {
    "md": 9,
-   "date": null,
-   "home": "Hull",
-   "away": "Ipswich",
-   "hg": 2,
-   "ag": 2
-  },
-  {
-   "md": 9,
-   "date": null,
-   "home": "Man City",
-   "away": "Brighton",
+   "date": "2026-11-01T16:30:00Z",
+   "home": "Liverpool",
+   "away": "Arsenal",
    "hg": 0,
    "ag": 1
   },
   {
    "md": 9,
-   "date": null,
-   "home": "Chelsea",
-   "away": "Man Utd",
-   "hg": 2,
-   "ag": 0
+   "date": "2026-11-02T20:00:00Z",
+   "home": "Newcastle",
+   "away": "Everton",
+   "hg": 0,
+   "ag": 1
   },
   {
    "md": 10,
-   "date": null,
-   "home": "Man Utd",
-   "away": "Aston Villa",
-   "hg": 4,
-   "ag": 4
-  },
-  {
-   "md": 10,
-   "date": null,
-   "home": "Brighton",
-   "away": "Brentford",
-   "hg": 2,
-   "ag": 0
-  },
-  {
-   "md": 10,
-   "date": null,
-   "home": "Crystal Palace",
-   "away": "Liverpool",
-   "hg": 1,
-   "ag": 3
-  },
-  {
-   "md": 10,
-   "date": null,
-   "home": "Ipswich",
-   "away": "Bournemouth",
-   "hg": 1,
-   "ag": 2
-  },
-  {
-   "md": 10,
-   "date": null,
-   "home": "Sunderland",
-   "away": "Chelsea",
-   "hg": 1,
-   "ag": 0
-  },
-  {
-   "md": 10,
-   "date": null,
-   "home": "Nottm Forest",
-   "away": "Man City",
+   "date": "2026-11-06T20:00:00Z",
+   "home": "Everton",
+   "away": "Coventry",
    "hg": 3,
    "ag": 1
   },
   {
    "md": 10,
-   "date": null,
-   "home": "Arsenal",
-   "away": "Hull",
-   "hg": 1,
-   "ag": 0
-  },
-  {
-   "md": 10,
-   "date": null,
-   "home": "Fulham",
-   "away": "Newcastle",
-   "hg": 1,
-   "ag": 1
-  },
-  {
-   "md": 10,
-   "date": null,
+   "date": "2026-11-07T12:30:00Z",
    "home": "Leeds",
    "away": "Tottenham",
    "hg": 1,
@@ -796,63 +740,79 @@
   },
   {
    "md": 10,
-   "date": null,
-   "home": "Everton",
-   "away": "Coventry",
+   "date": "2026-11-07T15:00:00Z",
+   "home": "Arsenal",
+   "away": "Hull",
+   "hg": 1,
+   "ag": 0
+  },
+  {
+   "md": 10,
+   "date": "2026-11-07T15:00:00Z",
+   "home": "Fulham",
+   "away": "Newcastle",
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "md": 10,
+   "date": "2026-11-07T17:30:00Z",
+   "home": "Nottm Forest",
+   "away": "Man City",
    "hg": 3,
    "ag": 1
   },
   {
-   "md": 11,
-   "date": null,
-   "home": "Brentford",
-   "away": "Everton",
-   "hg": 4,
+   "md": 10,
+   "date": "2026-11-08T14:00:00Z",
+   "home": "Crystal Palace",
+   "away": "Liverpool",
+   "hg": 1,
+   "ag": 3
+  },
+  {
+   "md": 10,
+   "date": "2026-11-08T14:00:00Z",
+   "home": "Sunderland",
+   "away": "Chelsea",
+   "hg": 1,
    "ag": 0
   },
   {
-   "md": 11,
-   "date": null,
-   "home": "Liverpool",
-   "away": "Man Utd",
-   "hg": 4,
-   "ag": 0
-  },
-  {
-   "md": 11,
-   "date": null,
-   "home": "Hull",
-   "away": "Brighton",
-   "hg": 2,
-   "ag": 0
-  },
-  {
-   "md": 11,
-   "date": null,
-   "home": "Newcastle",
-   "away": "Arsenal",
-   "hg": 2,
+   "md": 10,
+   "date": "2026-11-08T14:00:00Z",
+   "home": "Ipswich",
+   "away": "Bournemouth",
+   "hg": 1,
    "ag": 2
   },
   {
-   "md": 11,
-   "date": null,
-   "home": "Bournemouth",
-   "away": "Nottm Forest",
+   "md": 10,
+   "date": "2026-11-08T14:00:00Z",
+   "home": "Brighton",
+   "away": "Brentford",
    "hg": 2,
    "ag": 0
   },
   {
-   "md": 11,
-   "date": null,
-   "home": "Aston Villa",
-   "away": "Sunderland",
-   "hg": 0,
-   "ag": 0
+   "md": 10,
+   "date": "2026-11-08T16:30:00Z",
+   "home": "Man Utd",
+   "away": "Aston Villa",
+   "hg": 4,
+   "ag": 4
   },
   {
    "md": 11,
-   "date": null,
+   "date": "2026-11-21T12:30:00Z",
+   "home": "Man City",
+   "away": "Fulham",
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "md": 11,
+   "date": "2026-11-21T15:00:00Z",
    "home": "Chelsea",
    "away": "Leeds",
    "hg": 1,
@@ -860,15 +820,23 @@
   },
   {
    "md": 11,
-   "date": null,
-   "home": "Coventry",
-   "away": "Crystal Palace",
-   "hg": 3,
-   "ag": 2
+   "date": "2026-11-21T15:00:00Z",
+   "home": "Aston Villa",
+   "away": "Sunderland",
+   "hg": 0,
+   "ag": 0
   },
   {
    "md": 11,
-   "date": null,
+   "date": "2026-11-21T15:00:00Z",
+   "home": "Bournemouth",
+   "away": "Nottm Forest",
+   "hg": 2,
+   "ag": 0
+  },
+  {
+   "md": 11,
+   "date": "2026-11-21T15:00:00Z",
    "home": "Tottenham",
    "away": "Ipswich",
    "hg": 2,
@@ -876,71 +844,55 @@
   },
   {
    "md": 11,
-   "date": null,
-   "home": "Man City",
-   "away": "Fulham",
-   "hg": 1,
-   "ag": 1
+   "date": "2026-11-21T15:00:00Z",
+   "home": "Coventry",
+   "away": "Crystal Palace",
+   "hg": 3,
+   "ag": 2
   },
   {
-   "md": 12,
-   "date": null,
-   "home": "Arsenal",
-   "away": "Man City",
+   "md": 11,
+   "date": "2026-11-21T17:30:00Z",
+   "home": "Newcastle",
+   "away": "Arsenal",
    "hg": 2,
    "ag": 2
   },
   {
-   "md": 12,
-   "date": null,
-   "home": "Brighton",
-   "away": "Newcastle",
-   "hg": 0,
-   "ag": 1
-  },
-  {
-   "md": 12,
-   "date": null,
-   "home": "Crystal Palace",
-   "away": "Hull",
+   "md": 11,
+   "date": "2026-11-22T14:00:00Z",
+   "home": "Hull",
+   "away": "Brighton",
    "hg": 2,
-   "ag": 3
+   "ag": 0
+  },
+  {
+   "md": 11,
+   "date": "2026-11-22T16:30:00Z",
+   "home": "Liverpool",
+   "away": "Man Utd",
+   "hg": 4,
+   "ag": 0
+  },
+  {
+   "md": 11,
+   "date": "2026-11-23T20:00:00Z",
+   "home": "Brentford",
+   "away": "Everton",
+   "hg": 4,
+   "ag": 0
   },
   {
    "md": 12,
-   "date": null,
-   "home": "Fulham",
-   "away": "Bournemouth",
-   "hg": 1,
+   "date": "2026-11-27T20:00:00Z",
+   "home": "Nottm Forest",
+   "away": "Chelsea",
+   "hg": 3,
    "ag": 2
   },
   {
    "md": 12,
-   "date": null,
-   "home": "Sunderland",
-   "away": "Tottenham",
-   "hg": 0,
-   "ag": 2
-  },
-  {
-   "md": 12,
-   "date": null,
-   "home": "Everton",
-   "away": "Liverpool",
-   "hg": 1,
-   "ag": 1
-  },
-  {
-   "md": 12,
-   "date": null,
-   "home": "Ipswich",
-   "away": "Aston Villa",
-   "hg": 2,
-   "ag": 2
-  },
-  {
-   "md": 12,
-   "date": null,
+   "date": "2026-11-28T15:00:00Z",
    "home": "Leeds",
    "away": "Coventry",
    "hg": 3,
@@ -948,7 +900,7 @@
   },
   {
    "md": 12,
-   "date": null,
+   "date": "2026-11-28T15:00:00Z",
    "home": "Man Utd",
    "away": "Brentford",
    "hg": 0,
@@ -956,63 +908,71 @@
   },
   {
    "md": 12,
-   "date": null,
-   "home": "Nottm Forest",
-   "away": "Chelsea",
-   "hg": 3,
+   "date": "2026-11-28T17:30:00Z",
+   "home": "Ipswich",
+   "away": "Aston Villa",
+   "hg": 2,
+   "ag": 2
+  },
+  {
+   "md": 12,
+   "date": "2026-11-29T12:00:00Z",
+   "home": "Everton",
+   "away": "Liverpool",
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "md": 12,
+   "date": "2026-11-29T14:05:00Z",
+   "home": "Fulham",
+   "away": "Bournemouth",
+   "hg": 1,
+   "ag": 2
+  },
+  {
+   "md": 12,
+   "date": "2026-11-29T14:05:00Z",
+   "home": "Brighton",
+   "away": "Newcastle",
+   "hg": 0,
+   "ag": 1
+  },
+  {
+   "md": 12,
+   "date": "2026-11-29T14:05:00Z",
+   "home": "Sunderland",
+   "away": "Tottenham",
+   "hg": 0,
+   "ag": 2
+  },
+  {
+   "md": 12,
+   "date": "2026-11-29T14:05:00Z",
+   "home": "Crystal Palace",
+   "away": "Hull",
+   "hg": 2,
+   "ag": 3
+  },
+  {
+   "md": 12,
+   "date": "2026-11-29T16:30:00Z",
+   "home": "Arsenal",
+   "away": "Man City",
+   "hg": 2,
    "ag": 2
   },
   {
    "md": 13,
-   "date": null,
-   "home": "Bournemouth",
-   "away": "Brighton",
-   "hg": 0,
+   "date": "2026-12-01T20:00:00Z",
+   "home": "Coventry",
+   "away": "Ipswich",
+   "hg": 2,
    "ag": 0
   },
   {
    "md": 13,
-   "date": null,
-   "home": "Aston Villa",
-   "away": "Everton",
-   "hg": 2,
-   "ag": 1
-  },
-  {
-   "md": 13,
-   "date": null,
-   "home": "Brentford",
-   "away": "Arsenal",
-   "hg": 1,
-   "ag": 1
-  },
-  {
-   "md": 13,
-   "date": null,
-   "home": "Newcastle",
-   "away": "Man Utd",
-   "hg": 2,
-   "ag": 1
-  },
-  {
-   "md": 13,
-   "date": null,
-   "home": "Chelsea",
-   "away": "Crystal Palace",
-   "hg": 2,
-   "ag": 1
-  },
-  {
-   "md": 13,
-   "date": null,
-   "home": "Hull",
-   "away": "Nottm Forest",
-   "hg": 1,
-   "ag": 1
-  },
-  {
-   "md": 13,
-   "date": null,
+   "date": "2026-12-02T19:30:00Z",
    "home": "Liverpool",
    "away": "Sunderland",
    "hg": 2,
@@ -1020,7 +980,23 @@
   },
   {
    "md": 13,
-   "date": null,
+   "date": "2026-12-02T19:30:00Z",
+   "home": "Hull",
+   "away": "Nottm Forest",
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "md": 13,
+   "date": "2026-12-02T19:30:00Z",
+   "home": "Chelsea",
+   "away": "Crystal Palace",
+   "hg": 2,
+   "ag": 1
+  },
+  {
+   "md": 13,
+   "date": "2026-12-02T19:30:00Z",
    "home": "Man City",
    "away": "Leeds",
    "hg": 2,
@@ -1028,11 +1004,43 @@
   },
   {
    "md": 13,
-   "date": null,
-   "home": "Coventry",
-   "away": "Ipswich",
+   "date": "2026-12-02T20:15:00Z",
+   "home": "Aston Villa",
+   "away": "Everton",
    "hg": 2,
+   "ag": 1
+  },
+  {
+   "md": 13,
+   "date": "2026-12-02T20:15:00Z",
+   "home": "Brentford",
+   "away": "Arsenal",
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "md": 13,
+   "date": "2026-12-02T20:15:00Z",
+   "home": "Newcastle",
+   "away": "Man Utd",
+   "hg": 2,
+   "ag": 1
+  },
+  {
+   "md": 13,
+   "date": "2026-12-02T20:15:00Z",
+   "home": "Bournemouth",
+   "away": "Brighton",
+   "hg": 0,
    "ag": 0
+  },
+  {
+   "md": 13,
+   "date": "2026-12-03T20:00:00Z",
+   "home": "Tottenham",
+   "away": "Fulham",
+   "hg": 1,
+   "ag": 1
   }
  ]
 }
