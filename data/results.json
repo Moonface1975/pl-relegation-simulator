@@ -1,0 +1,1038 @@
+{
+ "updated": "2026-12-03T18:30:00Z",
+ "source": "VAVEL snapshot (first build)",
+ "matches": [
+  {
+   "md": 1,
+   "date": null,
+   "home": "Fulham",
+   "away": "Chelsea",
+   "hg": 2,
+   "ag": 3
+  },
+  {
+   "md": 1,
+   "date": null,
+   "home": "Newcastle",
+   "away": "Liverpool",
+   "hg": 2,
+   "ag": 2
+  },
+  {
+   "md": 1,
+   "date": null,
+   "home": "Brighton",
+   "away": "Aston Villa",
+   "hg": 4,
+   "ag": 0
+  },
+  {
+   "md": 1,
+   "date": null,
+   "home": "Man City",
+   "away": "Bournemouth",
+   "hg": 2,
+   "ag": 1
+  },
+  {
+   "md": 1,
+   "date": null,
+   "home": "Brentford",
+   "away": "Tottenham",
+   "hg": 3,
+   "ag": 0
+  },
+  {
+   "md": 1,
+   "date": null,
+   "home": "Everton",
+   "away": "Crystal Palace",
+   "hg": 2,
+   "ag": 0
+  },
+  {
+   "md": 1,
+   "date": null,
+   "home": "Ipswich",
+   "away": "Sunderland",
+   "hg": 2,
+   "ag": 1
+  },
+  {
+   "md": 1,
+   "date": null,
+   "home": "Nottm Forest",
+   "away": "Leeds",
+   "hg": 0,
+   "ag": 1
+  },
+  {
+   "md": 1,
+   "date": null,
+   "home": "Hull",
+   "away": "Man Utd",
+   "hg": 2,
+   "ag": 0
+  },
+  {
+   "md": 1,
+   "date": null,
+   "home": "Arsenal",
+   "away": "Coventry",
+   "hg": 3,
+   "ag": 0
+  },
+  {
+   "md": 2,
+   "date": null,
+   "home": "Aston Villa",
+   "away": "Arsenal",
+   "hg": 0,
+   "ag": 1
+  },
+  {
+   "md": 2,
+   "date": null,
+   "home": "Man Utd",
+   "away": "Ipswich",
+   "hg": 5,
+   "ag": 2
+  },
+  {
+   "md": 2,
+   "date": null,
+   "home": "Chelsea",
+   "away": "Brighton",
+   "hg": 4,
+   "ag": 3
+  },
+  {
+   "md": 2,
+   "date": null,
+   "home": "Leeds",
+   "away": "Brentford",
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "md": 2,
+   "date": null,
+   "home": "Sunderland",
+   "away": "Fulham",
+   "hg": 1,
+   "ag": 0
+  },
+  {
+   "md": 2,
+   "date": null,
+   "home": "Tottenham",
+   "away": "Newcastle",
+   "hg": 0,
+   "ag": 2
+  },
+  {
+   "md": 2,
+   "date": null,
+   "home": "Bournemouth",
+   "away": "Everton",
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "md": 2,
+   "date": null,
+   "home": "Coventry",
+   "away": "Hull",
+   "hg": 0,
+   "ag": 1
+  },
+  {
+   "md": 2,
+   "date": null,
+   "home": "Liverpool",
+   "away": "Nottm Forest",
+   "hg": 2,
+   "ag": 2
+  },
+  {
+   "md": 2,
+   "date": null,
+   "home": "Crystal Palace",
+   "away": "Man City",
+   "hg": 1,
+   "ag": 4
+  },
+  {
+   "md": 3,
+   "date": null,
+   "home": "Arsenal",
+   "away": "Chelsea",
+   "hg": 2,
+   "ag": 1
+  },
+  {
+   "md": 3,
+   "date": null,
+   "home": "Everton",
+   "away": "Man Utd",
+   "hg": 2,
+   "ag": 2
+  },
+  {
+   "md": 3,
+   "date": null,
+   "home": "Hull",
+   "away": "Aston Villa",
+   "hg": 0,
+   "ag": 0
+  },
+  {
+   "md": 3,
+   "date": null,
+   "home": "Brentford",
+   "away": "Sunderland",
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "md": 3,
+   "date": null,
+   "home": "Brighton",
+   "away": "Leeds",
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "md": 3,
+   "date": null,
+   "home": "Fulham",
+   "away": "Crystal Palace",
+   "hg": 2,
+   "ag": 3
+  },
+  {
+   "md": 3,
+   "date": null,
+   "home": "Man City",
+   "away": "Coventry",
+   "hg": 1,
+   "ag": 0
+  },
+  {
+   "md": 3,
+   "date": null,
+   "home": "Nottm Forest",
+   "away": "Tottenham",
+   "hg": 0,
+   "ag": 0
+  },
+  {
+   "md": 3,
+   "date": null,
+   "home": "Newcastle",
+   "away": "Bournemouth",
+   "hg": 2,
+   "ag": 2
+  },
+  {
+   "md": 3,
+   "date": null,
+   "home": "Ipswich",
+   "away": "Liverpool",
+   "hg": 0,
+   "ag": 2
+  },
+  {
+   "md": 4,
+   "date": null,
+   "home": "Leeds",
+   "away": "Newcastle",
+   "hg": 4,
+   "ag": 1
+  },
+  {
+   "md": 4,
+   "date": null,
+   "home": "Man Utd",
+   "away": "Man City",
+   "hg": 0,
+   "ag": 1
+  },
+  {
+   "md": 4,
+   "date": null,
+   "home": "Coventry",
+   "away": "Brighton",
+   "hg": 0,
+   "ag": 5
+  },
+  {
+   "md": 4,
+   "date": null,
+   "home": "Sunderland",
+   "away": "Arsenal",
+   "hg": 0,
+   "ag": 2
+  },
+  {
+   "md": 4,
+   "date": null,
+   "home": "Tottenham",
+   "away": "Everton",
+   "hg": 0,
+   "ag": 0
+  },
+  {
+   "md": 4,
+   "date": null,
+   "home": "Bournemouth",
+   "away": "Brentford",
+   "hg": 2,
+   "ag": 2
+  },
+  {
+   "md": 4,
+   "date": null,
+   "home": "Aston Villa",
+   "away": "Nottm Forest",
+   "hg": 1,
+   "ag": 2
+  },
+  {
+   "md": 4,
+   "date": null,
+   "home": "Chelsea",
+   "away": "Hull",
+   "hg": 2,
+   "ag": 2
+  },
+  {
+   "md": 4,
+   "date": null,
+   "home": "Crystal Palace",
+   "away": "Ipswich",
+   "hg": 2,
+   "ag": 3
+  },
+  {
+   "md": 4,
+   "date": null,
+   "home": "Liverpool",
+   "away": "Fulham",
+   "hg": 0,
+   "ag": 0
+  },
+  {
+   "md": 5,
+   "date": null,
+   "home": "Fulham",
+   "away": "Man Utd",
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "md": 5,
+   "date": null,
+   "home": "Bournemouth",
+   "away": "Liverpool",
+   "hg": 0,
+   "ag": 1
+  },
+  {
+   "md": 5,
+   "date": null,
+   "home": "Leeds",
+   "away": "Crystal Palace",
+   "hg": 0,
+   "ag": 0
+  },
+  {
+   "md": 5,
+   "date": null,
+   "home": "Man City",
+   "away": "Sunderland",
+   "hg": 5,
+   "ag": 3
+  },
+  {
+   "md": 5,
+   "date": null,
+   "home": "Nottm Forest",
+   "away": "Coventry",
+   "hg": 0,
+   "ag": 1
+  },
+  {
+   "md": 5,
+   "date": null,
+   "home": "Brighton",
+   "away": "Arsenal",
+   "hg": 3,
+   "ag": 0
+  },
+  {
+   "md": 5,
+   "date": null,
+   "home": "Everton",
+   "away": "Ipswich",
+   "hg": 1,
+   "ag": 0
+  },
+  {
+   "md": 5,
+   "date": null,
+   "home": "Newcastle",
+   "away": "Hull",
+   "hg": 2,
+   "ag": 1
+  },
+  {
+   "md": 5,
+   "date": null,
+   "home": "Tottenham",
+   "away": "Aston Villa",
+   "hg": 2,
+   "ag": 3
+  },
+  {
+   "md": 5,
+   "date": null,
+   "home": "Brentford",
+   "away": "Chelsea",
+   "hg": 3,
+   "ag": 0
+  },
+  {
+   "md": 6,
+   "date": null,
+   "home": "Coventry",
+   "away": "Newcastle",
+   "hg": 4,
+   "ag": 1
+  },
+  {
+   "md": 6,
+   "date": null,
+   "home": "Liverpool",
+   "away": "Man City",
+   "hg": 0,
+   "ag": 3
+  },
+  {
+   "md": 6,
+   "date": null,
+   "home": "Crystal Palace",
+   "away": "Nottm Forest",
+   "hg": 3,
+   "ag": 1
+  },
+  {
+   "md": 6,
+   "date": null,
+   "home": "Hull",
+   "away": "Everton",
+   "hg": 2,
+   "ag": 2
+  },
+  {
+   "md": 6,
+   "date": null,
+   "home": "Man Utd",
+   "away": "Tottenham",
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "md": 6,
+   "date": null,
+   "home": "Aston Villa",
+   "away": "Brentford",
+   "hg": 2,
+   "ag": 2
+  },
+  {
+   "md": 6,
+   "date": null,
+   "home": "Chelsea",
+   "away": "Bournemouth",
+   "hg": 5,
+   "ag": 1
+  },
+  {
+   "md": 6,
+   "date": null,
+   "home": "Ipswich",
+   "away": "Fulham",
+   "hg": 2,
+   "ag": 1
+  },
+  {
+   "md": 6,
+   "date": null,
+   "home": "Sunderland",
+   "away": "Brighton",
+   "hg": 0,
+   "ag": 2
+  },
+  {
+   "md": 6,
+   "date": null,
+   "home": "Arsenal",
+   "away": "Leeds",
+   "hg": 2,
+   "ag": 1
+  },
+  {
+   "md": 7,
+   "date": null,
+   "home": "Tottenham",
+   "away": "Coventry",
+   "hg": 3,
+   "ag": 1
+  },
+  {
+   "md": 7,
+   "date": null,
+   "home": "Nottm Forest",
+   "away": "Arsenal",
+   "hg": 0,
+   "ag": 1
+  },
+  {
+   "md": 7,
+   "date": null,
+   "home": "Bournemouth",
+   "away": "Sunderland",
+   "hg": 2,
+   "ag": 0
+  },
+  {
+   "md": 7,
+   "date": null,
+   "home": "Brighton",
+   "away": "Crystal Palace",
+   "hg": 5,
+   "ag": 0
+  },
+  {
+   "md": 7,
+   "date": null,
+   "home": "Leeds",
+   "away": "Man Utd",
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "md": 7,
+   "date": null,
+   "home": "Newcastle",
+   "away": "Aston Villa",
+   "hg": 0,
+   "ag": 1
+  },
+  {
+   "md": 7,
+   "date": null,
+   "home": "Brentford",
+   "away": "Liverpool",
+   "hg": 1,
+   "ag": 2
+  },
+  {
+   "md": 7,
+   "date": null,
+   "home": "Fulham",
+   "away": "Hull",
+   "hg": 1,
+   "ag": 0
+  },
+  {
+   "md": 7,
+   "date": null,
+   "home": "Man City",
+   "away": "Ipswich",
+   "hg": 3,
+   "ag": 2
+  },
+  {
+   "md": 7,
+   "date": null,
+   "home": "Everton",
+   "away": "Chelsea",
+   "hg": 0,
+   "ag": 2
+  },
+  {
+   "md": 8,
+   "date": null,
+   "home": "Sunderland",
+   "away": "Leeds",
+   "hg": 0,
+   "ag": 0
+  },
+  {
+   "md": 8,
+   "date": null,
+   "home": "Crystal Palace",
+   "away": "Newcastle",
+   "hg": 0,
+   "ag": 2
+  },
+  {
+   "md": 8,
+   "date": null,
+   "home": "Hull",
+   "away": "Brentford",
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "md": 8,
+   "date": null,
+   "home": "Liverpool",
+   "away": "Brighton",
+   "hg": 2,
+   "ag": 0
+  },
+  {
+   "md": 8,
+   "date": null,
+   "home": "Man Utd",
+   "away": "Bournemouth",
+   "hg": 0,
+   "ag": 3
+  },
+  {
+   "md": 8,
+   "date": null,
+   "home": "Chelsea",
+   "away": "Tottenham",
+   "hg": 0,
+   "ag": 2
+  },
+  {
+   "md": 8,
+   "date": null,
+   "home": "Arsenal",
+   "away": "Everton",
+   "hg": 2,
+   "ag": 0
+  },
+  {
+   "md": 8,
+   "date": null,
+   "home": "Coventry",
+   "away": "Fulham",
+   "hg": 0,
+   "ag": 1
+  },
+  {
+   "md": 8,
+   "date": null,
+   "home": "Aston Villa",
+   "away": "Man City",
+   "hg": 2,
+   "ag": 1
+  },
+  {
+   "md": 8,
+   "date": null,
+   "home": "Ipswich",
+   "away": "Nottm Forest",
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "md": 9,
+   "date": null,
+   "home": "Newcastle",
+   "away": "Everton",
+   "hg": 0,
+   "ag": 1
+  },
+  {
+   "md": 9,
+   "date": null,
+   "home": "Liverpool",
+   "away": "Arsenal",
+   "hg": 0,
+   "ag": 1
+  },
+  {
+   "md": 9,
+   "date": null,
+   "home": "Aston Villa",
+   "away": "Fulham",
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "md": 9,
+   "date": null,
+   "home": "Tottenham",
+   "away": "Crystal Palace",
+   "hg": 2,
+   "ag": 0
+  },
+  {
+   "md": 9,
+   "date": null,
+   "home": "Bournemouth",
+   "away": "Leeds",
+   "hg": 2,
+   "ag": 0
+  },
+  {
+   "md": 9,
+   "date": null,
+   "home": "Brentford",
+   "away": "Nottm Forest",
+   "hg": 2,
+   "ag": 0
+  },
+  {
+   "md": 9,
+   "date": null,
+   "home": "Coventry",
+   "away": "Sunderland",
+   "hg": 3,
+   "ag": 1
+  },
+  {
+   "md": 9,
+   "date": null,
+   "home": "Hull",
+   "away": "Ipswich",
+   "hg": 2,
+   "ag": 2
+  },
+  {
+   "md": 9,
+   "date": null,
+   "home": "Man City",
+   "away": "Brighton",
+   "hg": 0,
+   "ag": 1
+  },
+  {
+   "md": 9,
+   "date": null,
+   "home": "Chelsea",
+   "away": "Man Utd",
+   "hg": 2,
+   "ag": 0
+  },
+  {
+   "md": 10,
+   "date": null,
+   "home": "Man Utd",
+   "away": "Aston Villa",
+   "hg": 4,
+   "ag": 4
+  },
+  {
+   "md": 10,
+   "date": null,
+   "home": "Brighton",
+   "away": "Brentford",
+   "hg": 2,
+   "ag": 0
+  },
+  {
+   "md": 10,
+   "date": null,
+   "home": "Crystal Palace",
+   "away": "Liverpool",
+   "hg": 1,
+   "ag": 3
+  },
+  {
+   "md": 10,
+   "date": null,
+   "home": "Ipswich",
+   "away": "Bournemouth",
+   "hg": 1,
+   "ag": 2
+  },
+  {
+   "md": 10,
+   "date": null,
+   "home": "Sunderland",
+   "away": "Chelsea",
+   "hg": 1,
+   "ag": 0
+  },
+  {
+   "md": 10,
+   "date": null,
+   "home": "Nottm Forest",
+   "away": "Man City",
+   "hg": 3,
+   "ag": 1
+  },
+  {
+   "md": 10,
+   "date": null,
+   "home": "Arsenal",
+   "away": "Hull",
+   "hg": 1,
+   "ag": 0
+  },
+  {
+   "md": 10,
+   "date": null,
+   "home": "Fulham",
+   "away": "Newcastle",
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "md": 10,
+   "date": null,
+   "home": "Leeds",
+   "away": "Tottenham",
+   "hg": 1,
+   "ag": 0
+  },
+  {
+   "md": 10,
+   "date": null,
+   "home": "Everton",
+   "away": "Coventry",
+   "hg": 3,
+   "ag": 1
+  },
+  {
+   "md": 11,
+   "date": null,
+   "home": "Brentford",
+   "away": "Everton",
+   "hg": 4,
+   "ag": 0
+  },
+  {
+   "md": 11,
+   "date": null,
+   "home": "Liverpool",
+   "away": "Man Utd",
+   "hg": 4,
+   "ag": 0
+  },
+  {
+   "md": 11,
+   "date": null,
+   "home": "Hull",
+   "away": "Brighton",
+   "hg": 2,
+   "ag": 0
+  },
+  {
+   "md": 11,
+   "date": null,
+   "home": "Newcastle",
+   "away": "Arsenal",
+   "hg": 2,
+   "ag": 2
+  },
+  {
+   "md": 11,
+   "date": null,
+   "home": "Bournemouth",
+   "away": "Nottm Forest",
+   "hg": 2,
+   "ag": 0
+  },
+  {
+   "md": 11,
+   "date": null,
+   "home": "Aston Villa",
+   "away": "Sunderland",
+   "hg": 0,
+   "ag": 0
+  },
+  {
+   "md": 11,
+   "date": null,
+   "home": "Chelsea",
+   "away": "Leeds",
+   "hg": 1,
+   "ag": 4
+  },
+  {
+   "md": 11,
+   "date": null,
+   "home": "Coventry",
+   "away": "Crystal Palace",
+   "hg": 3,
+   "ag": 2
+  },
+  {
+   "md": 11,
+   "date": null,
+   "home": "Tottenham",
+   "away": "Ipswich",
+   "hg": 2,
+   "ag": 0
+  },
+  {
+   "md": 11,
+   "date": null,
+   "home": "Man City",
+   "away": "Fulham",
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "md": 12,
+   "date": null,
+   "home": "Arsenal",
+   "away": "Man City",
+   "hg": 2,
+   "ag": 2
+  },
+  {
+   "md": 12,
+   "date": null,
+   "home": "Brighton",
+   "away": "Newcastle",
+   "hg": 0,
+   "ag": 1
+  },
+  {
+   "md": 12,
+   "date": null,
+   "home": "Crystal Palace",
+   "away": "Hull",
+   "hg": 2,
+   "ag": 3
+  },
+  {
+   "md": 12,
+   "date": null,
+   "home": "Fulham",
+   "away": "Bournemouth",
+   "hg": 1,
+   "ag": 2
+  },
+  {
+   "md": 12,
+   "date": null,
+   "home": "Sunderland",
+   "away": "Tottenham",
+   "hg": 0,
+   "ag": 2
+  },
+  {
+   "md": 12,
+   "date": null,
+   "home": "Everton",
+   "away": "Liverpool",
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "md": 12,
+   "date": null,
+   "home": "Ipswich",
+   "away": "Aston Villa",
+   "hg": 2,
+   "ag": 2
+  },
+  {
+   "md": 12,
+   "date": null,
+   "home": "Leeds",
+   "away": "Coventry",
+   "hg": 3,
+   "ag": 0
+  },
+  {
+   "md": 12,
+   "date": null,
+   "home": "Man Utd",
+   "away": "Brentford",
+   "hg": 0,
+   "ag": 4
+  },
+  {
+   "md": 12,
+   "date": null,
+   "home": "Nottm Forest",
+   "away": "Chelsea",
+   "hg": 3,
+   "ag": 2
+  },
+  {
+   "md": 13,
+   "date": null,
+   "home": "Bournemouth",
+   "away": "Brighton",
+   "hg": 0,
+   "ag": 0
+  },
+  {
+   "md": 13,
+   "date": null,
+   "home": "Aston Villa",
+   "away": "Everton",
+   "hg": 2,
+   "ag": 1
+  },
+  {
+   "md": 13,
+   "date": null,
+   "home": "Brentford",
+   "away": "Arsenal",
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "md": 13,
+   "date": null,
+   "home": "Newcastle",
+   "away": "Man Utd",
+   "hg": 2,
+   "ag": 1
+  },
+  {
+   "md": 13,
+   "date": null,
+   "home": "Chelsea",
+   "away": "Crystal Palace",
+   "hg": 2,
+   "ag": 1
+  },
+  {
+   "md": 13,
+   "date": null,
+   "home": "Hull",
+   "away": "Nottm Forest",
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "md": 13,
+   "date": null,
+   "home": "Liverpool",
+   "away": "Sunderland",
+   "hg": 2,
+   "ag": 1
+  },
+  {
+   "md": 13,
+   "date": null,
+   "home": "Man City",
+   "away": "Leeds",
+   "hg": 2,
+   "ag": 0
+  },
+  {
+   "md": 13,
+   "date": null,
+   "home": "Coventry",
+   "away": "Ipswich",
+   "hg": 2,
+   "ag": 0
+  }
+ ]
+}

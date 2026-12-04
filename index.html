@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Premier League relegation simulator</title>
+<meta name="description" content="1,000 simulations of the rest of the Premier League season, updated automatically.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a newspaper sports-desk graphic, calm and exact, one finding up top.
+   IDEA: the matchday programme's league ladder, read from the bottom up.
+   PICTURE: a 20-bar strip of finishing positions with the drop zone in red.
+   COLOUR and TYPE: white ground, near-black ink, relegation red, slate support; Barlow Condensed for figures, Barlow for text.
+   LAYOUT: verdict and controls left, finishing-position strip right; full table below; add results; method last. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#111417);--ink:light-dark(#121518,#eef0f2);--mute:light-dark(#5d6670,#9aa4ae);
+ --line:light-dark(#e3e6ea,#2a3036);--soft:light-dark(#f4f5f7,#1a1f24);--red:light-dark(#c8102e,#ff4d5e);
+ --slate:light-dark(#3d4a57,#8fa2b4);--bar:light-dark(#c9d1d9,#3a4550)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,.num{font-family:"Barlow Condensed",system-ui,sans-serif;font-weight:700;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 8px}
+h2{font-size:32px;margin:0 0 12px}
+.sub{color:var(--mute);margin:0;max-width:62ch}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:start;margin-top:24px}
+.big{font-size:clamp(72px,12vw,132px);color:var(--red);font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.9}
+.bigl{font-weight:600;margin:6px 0 18px}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 22px;padding:0}
+.kv div{border-top:2px solid var(--ink);padding-top:6px}
+.kv b{display:block;font:700 32px/1.05 "Barlow Condensed",sans-serif;white-space:nowrap}
+.kv span{color:var(--mute);font-size:14px}
+label{font-weight:600;display:block;margin:14px 0 6px}
+select,textarea,button{font:inherit;font-size:16px;color:var(--ink)}
+select{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+input[type=range]{width:100%;accent-color:var(--red);min-height:44px}
+.ends{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin-top:-6px}
+button{min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer}
+button.alt{background:transparent;color:var(--ink)}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.status{color:var(--mute);font-size:14px}
+.strip{border:1px solid var(--line);border-radius:12px;padding:18px 16px 12px;background:var(--soft)}
+.strip h3{margin:0 0 4px;font-size:18px}
+.strip p{margin:0 0 14px;color:var(--mute);font-size:14px}
+.bars{margin-top:30px;display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px;height:clamp(220px,30vw,320px);align-items:end;border-bottom:2px solid var(--ink);position:relative}
+.bars i{display:block;background:var(--bar);border-radius:3px 3px 0 0;min-height:1px;transition:height .4s ease}
+.bars i.dz{background:var(--red)}
+.zone{position:absolute;right:0;top:0;bottom:0;width:calc(15% - 1px);border-left:2px dashed var(--red);pointer-events:none}
+.zone span{position:absolute;top:-22px;right:0;font-size:13px;color:var(--red);font-weight:600;white-space:nowrap}
+.labs{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px;font-size:13px;color:var(--mute);text-align:center;margin-top:4px}
+.read{margin-top:12px;font-size:15px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-size:14px;color:var(--mute);font-weight:600}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--soft)}
+tr.sel{background:var(--soft);box-shadow:inset 4px 0 0 var(--red)}
+.meter{display:inline-block;width:70px;height:8px;background:var(--line);border-radius:4px;vertical-align:middle;margin-left:8px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--red)}
+.scroll{overflow-x:auto}
+textarea{width:100%;min-height:130px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-family:ui-monospace,Menlo,monospace;font-size:15px}
+.msg{font-size:14px;margin-top:8px;color:var(--mute)}.msg.err{color:var(--red)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.notes p,.notes li{color:var(--mute);max-width:68ch}
+.notes a{color:var(--ink)}
+.small{font-size:14px;color:var(--mute)}
+.ptrack{border:1px solid var(--line);border-radius:12px;padding:18px 16px 14px;background:var(--bg)}
+.pfig{position:relative;height:clamp(300px,42vw,460px);touch-action:pan-y}
+.pfig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--mute);margin:0 0 10px}
+.legend i{display:inline-block;width:22px;height:0;vertical-align:middle;margin-right:6px;border-top:3px solid var(--red)}
+.legend i.nr{border-top:2px dashed var(--ink)}.legend i.pj{border-top:2px dashed var(--red);opacity:.8}
+.legend i.bd{height:10px;border:0;background:var(--red);opacity:.18}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.4;padding:8px 10px;border-radius:8px;white-space:nowrap;display:none;z-index:2}
+.kv2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 0}
+.kv2 div{border-top:2px solid var(--ink);padding-top:6px}
+.kv2 b{display:block;font:700 clamp(22px,6vw,28px)/1.05 "Barlow Condensed",sans-serif;white-space:nowrap}
+.kv2 span{color:var(--mute);font-size:14px}
+@media(max-width:900px){.top,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.labs span:not(.k){visibility:hidden}.meter{display:none}table{font-size:14px}th,td{padding:8px 5px}.hide-s{display:none}}
+@media(prefers-reduced-motion:reduce){.bars i{transition:none}}
+</style>
+</head>
+<body>
+<section class="band"><div class="wrap">
+ <h1 id="ttl">Will Manchester United go down?</h1>
+ <p class="sub" id="sub">Loading the latest results…</p>
+ <div class="top">
+  <div>
+   <div class="big num" id="relPct">…</div>
+   <div class="bigl" id="relTxt">chance of relegation</div>
+   <div class="kv">
+    <div><b id="kPts">–</b><span>average final points</span></div>
+    <div><b id="kRange">–</b><span>likely points range</span></div>
+    <div><b id="kBot">–</b><span>finish bottom</span></div>
+   </div>
+   <label for="team">Team</label>
+   <select id="team"></select>
+   <label for="w">How much to trust squad quality</label>
+   <input type="range" id="w" min="0" max="100" step="5" value="40">
+   <div class="ends"><span>Form only</span><span id="wv">Balanced</span><span>Squad heavy</span></div>
+   <div class="row"><button id="run">Run 1,000 seasons</button><span class="status" id="status"></span></div>
+  </div>
+  <div class="strip">
+   <h3 id="stripT">Where they finish</h3>
+   <p>Share of simulated seasons ending in each league position</p>
+   <div class="bars" id="bars"><div class="zone"><span>Relegation</span></div></div>
+   <div class="labs" id="labs"></div>
+   <div class="read" id="read"></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+ <h2 id="pT">How close are Man Utd to a relegation no team has ever escaped?</h2>
+ <p class="small" style="margin-top:0">Points after each game played. Below the dashed line, no Premier League team has ever stayed up. Hover or drag across the chart for the detail.</p>
+ <div class="ptrack">
+  <div class="legend"><span><i></i><span id="lgT">Man Utd 2026–27</span></span><span><i class="nr"></i>Historical point of no return</span><span><i class="pj"></i>Simulated median</span><span><i class="bd"></i>80% of simulated seasons</span></div>
+  <div class="pfig" id="pfig"><svg id="psvg" role="img" aria-label="Cumulative points chart"></svg><div class="tip" id="tip"></div></div>
+  <div class="kv2">
+   <div><b id="gNow">–</b><span>points above the line now</span></div>
+   <div><b id="gHit">–</b><span>of seasons drop onto or below it</span></div>
+   <div><b id="gWhen">–</b><span>typical game when that happens</span></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+ <h2>Every club</h2>
+ <p class="small">Sorted by average finishing position. Tap a club to see its chart.</p>
+ <div class="scroll"><table>
+  <thead><tr><th>#</th><th>Club</th><th>Now</th><th class="hide-s">Squad</th><th>Avg pts</th><th class="hide-s">Top 4</th><th>Relegated</th></tr></thead>
+  <tbody id="tb"></tbody>
+ </table></div>
+</div></section>
+
+<section class="band" style="background:var(--soft)"><div class="wrap">
+ <div class="notes">
+  <h2>How it works</h2>
+  <p><b id="upd2" style="color:var(--ink)"></b></p>
+  <p>Each club gets an attack and a defence rating from the goals it has scored and conceded this season, with home advantage. Ratings are pulled towards a starting point set by squad quality: the average EA Sports FC 27 rating of the club's best keeper and best 14 outfield players. The slider sets how hard that pull is.</p>
+  <p>Every unplayed fixture is then played with goals drawn at random from those ratings, and the ratings themselves are varied between seasons to reflect how unsure they are. Ties are split on goal difference, then goals scored.</p>
+  <p>The point-of-no-return line comes from ClearCut's own chart and hasn't been checked against the full Premier League record here. It starts at game 8. The shaded band plays each club's remaining fixtures in the simulation's order, not the real calendar, so treat its shape as a guide. The end point is exact.</p>
+  <p>With 1,000 seasons, each percentage is accurate to about 1.5 points either way. For comparison, Opta's model put United's relegation chance at 38% on 30 November.</p>
+  <p class="small">Data provided by <a href="https://www.football-data.org">football-data.org</a>. Player ratings from <a href="https://www.ea.com/games/ea-sports-fc/ratings">EA Sports FC 27</a> at launch. Built by ClearCut Insights.</p>
+ </div>
+</div></section>
+
+<script>
+(async()=>{
+let R,S;
+try{ [R,S]=await Promise.all(['data/results.json','data/squads.json'].map(u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok) throw new Error(u); return r.json();}))); }
+catch(e){ document.getElementById('status').textContent='Could not load the data files. Try refreshing.'; return; }
+const SQUADS = S.squads;
+const ALIAS = {"manchester united":"Man Utd","man united":"Man Utd","man utd":"Man Utd","mufc":"Man Utd","manchester city":"Man City","man city":"Man City","spurs":"Tottenham","tottenham hotspur":"Tottenham","nottingham forest":"Nottm Forest","nott'm forest":"Nottm Forest","forest":"Nottm Forest","brighton & hove albion":"Brighton","brighton and hove albion":"Brighton","afc bournemouth":"Bournemouth","hull city":"Hull","ipswich town":"Ipswich","coventry city":"Coventry","leeds united":"Leeds","newcastle united":"Newcastle","villa":"Aston Villa","palace":"Crystal Palace","wolves":"Wolves"};
+const FULL = {"Man Utd":"Manchester United","Man City":"Manchester City","Nottm Forest":"Nottingham Forest","Tottenham":"Tottenham"};
+const NR = {8:0,9:1,10:2,11:3,12:4,13:5,14:6,15:7,16:8,17:9,18:9,19:9,20:10,21:11,22:12,23:12,24:15,25:16,26:16,27:17,28:17,29:18,30:21,31:22,32:23,33:23,34:26,35:26,36:29,37:30,38:33};
+const teams = Object.keys(SQUADS).sort(); const T = teams.length; const ix = Object.fromEntries(teams.map((t,i)=>[t,i]));
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const name = t => { const k=t.trim().toLowerCase().replace(/\s+/g,' '); if (ALIAS[k]) return ALIAS[k]; return teams.find(x=>x.toLowerCase()===k) || null; };
+
+function parse(text, rounds){ const out=[], bad=[]; let n=0;
+ for (const raw of text.split(/\n/)) { const l=raw.trim(); if(!l) continue; const idx=n++;
+  const m=l.match(/^(.+?)\s+(\d+)\s*[-–]\s*(\d+)\s+(.+)$/); const h=m&&name(m[1]), a=m&&name(m[4]);
+  if(!m||!h||!a||h===a||!(h in ix)||!(a in ix)) { bad.push(l); continue; }
+  out.push([ix[h],+m[2],+m[3],ix[a], rounds ? (idx<9?13:12-Math.floor((idx-9)/10)) : 100+idx]); }
+ return {out,bad}; }
+
+// squad score: best GK + best 14 outfield
+const sq = teams.map(t=>{const [g,o]=SQUADS[t]; const gk=[...g].sort((a,b)=>b-a)[0]; const of=[...o].sort((a,b)=>b-a).slice(0,14); return (gk+of.reduce((s,x)=>s+x,0))/15;});
+const sqm = sq.reduce((s,x)=>s+x,0)/T; const z = sq.map(x=>x-sqm);
+
+// --- small linear algebra
+function chol(A,n){const L=new Float64Array(n*n);for(let i=0;i<n;i++)for(let j=0;j<=i;j++){let s=A[i*n+j];for(let k=0;k<j;k++)s-=L[i*n+k]*L[j*n+k];L[i*n+j]=i===j?Math.sqrt(Math.max(s,1e-12)):s/L[j*n+j];}return L;}
+function cholSolve(L,b,n){const y=new Float64Array(n);for(let i=0;i<n;i++){let s=b[i];for(let k=0;k<i;k++)s-=L[i*n+k]*y[k];y[i]=s/L[i*n+i];}const x=new Float64Array(n);for(let i=n-1;i>=0;i--){let s=y[i];for(let k=i+1;k<n;k++)s-=L[k*n+i]*x[k];x[i]=s/L[i*n+i];}return x;}
+function backT(L,v,n){const x=new Float64Array(n);for(let i=n-1;i>=0;i--){let s=v[i];for(let k=i+1;k<n;k++)s-=L[k*n+i]*x[k];x[i]=s/L[i*n+i];}return x;}
+
+// Poisson attack/defence model with ridge towards a prior, fitted by Newton's method
+function fit(M, ridge, prior){ const n=2+2*T; let p=new Float64Array(n); p[0]=Math.log(1.3); let L;
+ for(let it=0;it<40;it++){ const g=new Float64Array(n), H=new Float64Array(n*n);
+  const add=(idx,sg,y,eta)=>{const lam=Math.exp(eta), r=lam-y; for(let a=0;a<idx.length;a++){g[idx[a]]+=sg[a]*r; for(let b=0;b<idx.length;b++) H[idx[a]*n+idx[b]]+=sg[a]*sg[b]*lam;}};
+  for(const [h,x,y,a] of M){ add([0,1,2+h,2+T+a],[1,1,1,-1],x,p[0]+p[1]+p[2+h]-p[2+T+a]); add([0,2+a,2+T+h],[1,1,-1],y,p[0]+p[2+a]-p[2+T+h]); }
+  for(let i=2;i<n;i++){ const pr=prior[(i-2)%T]; g[i]+=2*ridge*(p[i]-pr); H[i*n+i]+=2*ridge; }
+  L=chol(H,n); const d=cholSolve(L,g,n); let mx=0; for(let i=0;i<n;i++){p[i]-=d[i]; mx=Math.max(mx,Math.abs(d[i]));} if(mx<1e-8) break; }
+ return {p,L,n}; }
+
+// seeded RNG
+let seed=1; const rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+const gauss=()=>{let u=0;while(!u)u=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*rnd());};
+const pois=l=>{const L=Math.exp(-l);let k=0,p=1;do{k++;p*=rnd();}while(p>L);return k-1;};
+
+let res=null, sel=ix['Man Utd'], busy=false;
+
+function run(newSeed){
+ if(busy) return; busy=true; $('run').disabled=true;
+ const p1=R.matches.map((m,i)=>{const h=name(m.home), a=name(m.away); return (h in ix && a in ix)?[ix[h],m.hg,m.ag,ix[a],i]:null;}).filter(Boolean); const p2={out:[],bad:[]};
+ const seen=new Set(), M=[]; const dup=[];
+ for(const m of [...p1,...p2.out]){const k=m[0]+'-'+m[3]; if(seen.has(k)){dup.push(teams[m[0]]+' v '+teams[m[3]]);continue;} seen.add(k); M.push(m);}
+ const w=+$('w').value/100;
+ // calibrate: how much one squad-rating point is worth in this season's results
+ const f0=fit(M,0.5,new Array(T).fill(0)); const net=teams.map((_,i)=>f0.p[2+i]+f0.p[2+T+i]);
+ const nm=net.reduce((s,x)=>s+x,0)/T; let sxy=0,sxx=0; for(let i=0;i<T;i++){sxy+=z[i]*(net[i]-nm); sxx+=z[i]*z[i];}
+ const slope=sxy/sxx, ridge=2+10*w, prior=z.map(v=>Math.min(1,2*w)*slope*v/2);
+ const F=fit(M,ridge,prior);
+ // standings so far and remaining fixtures
+ const pts0=new Array(T).fill(0), gf0=new Array(T).fill(0), ga0=new Array(T).fill(0);
+ for(const [h,x,y,a] of M){gf0[h]+=x;ga0[h]+=y;gf0[a]+=y;ga0[a]+=x; if(x>y)pts0[h]+=3; else if(x<y)pts0[a]+=3; else {pts0[h]++;pts0[a]++;}}
+ const hist=teams.map(()=>[]); [...M].sort((x,y)=>x[4]-y[4]).forEach(([h,x,y,a])=>{const ph=x>y?3:x===y?1:0, pa=x<y?3:x===y?1:0; hist[h].push(ph); hist[a].push(pa);});
+ const path=hist.map(r=>{let c=0; return r.map(v=>c+=v);});
+ const rem=[]; for(let h=0;h<T;h++)for(let a=0;a<T;a++) if(h!==a&&!seen.has(h+'-'+a)) rem.push([h,a]);
+ seed = newSeed ? (Math.random()*1e9)|0 : 1;
+ const N=1000, pos=Array.from({length:T},()=>new Array(21).fill(0)), sumP=new Array(T).fill(0), allP=Array.from({length:T},()=>[]);
+ const gi=teams.map(()=>[]); rem.forEach(([h,a],k)=>{gi[h].push([k,0]); gi[a].push([k,1]);});
+ const gp=teams.map((_,t)=>new Int8Array(N*gi[t].length)); const rp=new Int8Array(rem.length*2);
+ let s=0;
+ const chunk=()=>{
+  for(let c=0;c<100&&s<N;c++,s++){
+   const zz=new Float64Array(F.n); for(let i=0;i<F.n;i++) zz[i]=gauss(); const e=backT(F.L,zz,F.n); const q=F.p.map((v,i)=>v+e[i]);
+   const pts=pts0.slice(), gf=gf0.slice(), ga=ga0.slice();
+   for(let k=0;k<rem.length;k++){ const [h,a]=rem[k]; const x=pois(Math.exp(q[0]+q[1]+q[2+h]-q[2+T+a])), y=pois(Math.exp(q[0]+q[2+a]-q[2+T+h]));
+    rp[2*k]=x>y?3:x===y?1:0; rp[2*k+1]=x<y?3:x===y?1:0;
+    gf[h]+=x;ga[h]+=y;gf[a]+=y;ga[a]+=x; if(x>y)pts[h]+=3; else if(x<y)pts[a]+=3; else {pts[h]++;pts[a]++;} }
+   for(let t=0;t<T;t++){const g=gi[t], L2=g.length; for(let j=0;j<L2;j++) gp[t][s*L2+j]=rp[2*g[j][0]+g[j][1]];}
+   const tb=teams.map(()=>rnd()); const ord=[...Array(T).keys()].sort((i,j)=>pts[j]-pts[i]||(gf[j]-ga[j])-(gf[i]-ga[i])||gf[j]-gf[i]||tb[j]-tb[i]);
+   ord.forEach((t,k)=>pos[t][k+1]++); for(let t=0;t<T;t++){sumP[t]+=pts[t]; allP[t].push(pts[t]);} }
+  $('status').textContent = s<N ? 'Simulating… '+s+' of '+N : rem.length+' fixtures left, '+N+' seasons run';
+  if(s<N) setTimeout(chunk,0); else { res={pos,sumP,allP,pts0,N,path,gp,gi}; busy=false; $('run').disabled=false; draw(); }
+ };
+ chunk();
+}
+
+const pc=(x,N)=>{const v=100*x/N; return v>0&&v<0.5?'<1%':Math.round(v)+'%';};
+const ord=n=>n+(n%100>10&&n%100<14?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+function draw(){ if(!res) return; const {pos,sumP,allP,pts0,N}=res; const t=sel; drawPath();
+ const rel=pos[t][18]+pos[t][19]+pos[t][20];
+ $('ttl').textContent='Will '+(FULL[teams[t]]||teams[t])+' go down?';
+ $('relPct').textContent=pc(rel,N); $('kPts').textContent=Math.round(sumP[t]/N);
+ const ps=[...allP[t]].sort((a,b)=>a-b); $('kRange').textContent=ps[Math.floor(N*.1)]+'–'+ps[Math.floor(N*.9)];
+ $('kBot').textContent=pc(pos[t][20],N); $('stripT').textContent='Where '+teams[t]+' finish';
+ const mx=Math.max(...pos[t].slice(1)); let best=1; for(let k=1;k<=20;k++) if(pos[t][k]>pos[t][best]) best=k;
+ $('bars').innerHTML='<div class="zone"><span>Relegation</span></div>'+pos[t].slice(1).map((c,k)=>`<i class="${k>=17?'dz':''}" style="height:${mx?100*c/mx:0}%" title="${ord(k+1)}: ${pc(c,N)}"></i>`).join('');
+ $('read').textContent='Most likely finish: '+ord(best)+' ('+pc(pos[t][best],N)+' of seasons). Safe in '+pc(N-rel,N)+'.';
+ const avgPos=i=>pos[i].reduce((s,c,k)=>s+c*k,0)/N;
+ const order=[...Array(T).keys()].sort((a,b)=>avgPos(a)-avgPos(b));
+ $('tb').innerHTML=order.map((i,r)=>{const rl=pos[i][18]+pos[i][19]+pos[i][20], t4=pos[i][1]+pos[i][2]+pos[i][3]+pos[i][4];
+  return `<tr data-i="${i}" class="${i===sel?'sel':''}"><td>${r+1}</td><td>${esc(teams[i])}</td><td>${pts0[i]}</td><td class="hide-s">${sq[i].toFixed(1)}</td><td>${Math.round(sumP[i]/N)}</td><td class="hide-s">${pc(t4,N)}</td><td>${pc(rl,N)}<span class="meter"><i style="width:${100*rl/N}%"></i></span></td></tr>`;}).join('');
+}
+
+let PD=null;
+function pathData(){ const {path,gp,gi,N}=res, t=sel, P=path[t], G=gi[t].length, n0=P.length, base=P.length?P[n0-1]:0;
+ const q10=[],q50=[],q90=[]; let hit=0; const when=[];
+ const pre=P.some((v,i)=>NR[i+1]!==undefined&&v<=NR[i+1]);
+ const cols=Array.from({length:G},()=>new Int16Array(N));
+ for(let s=0;s<N;s++){ let c=base, h=pre, w=0; for(let j=0;j<G;j++){ c+=gp[t][s*G+j]; cols[j][s]=c; const g=n0+j+1; if(!h&&NR[g]!==undefined&&c<=NR[g]){h=true; w=g;} } if(h){hit++; if(w) when.push(w);} }
+ for(let j=0;j<G;j++){ const a=Array.from(cols[j]).sort((x,y)=>x-y); q10.push(a[Math.floor(N*.1)]); q50.push(a[Math.floor(N*.5)]); q90.push(a[Math.floor(N*.9)]); }
+ when.sort((a,b)=>a-b);
+ return {P,n0,base,q10,q50,q90,hit,pre,when:when.length?when[Math.floor(when.length/2)]:null,N}; }
+function drawPath(){ PD=pathData(); const d=PD, t=sel, nm=teams[t];
+ $('pT').textContent='How close are '+nm+' to a relegation no team has ever escaped?'; $('lgT').textContent=nm+' 2026–27';
+ const nrNow=NR[d.n0]; $('gNow').textContent = nrNow===undefined?'–':(d.base-nrNow>0?'+':'')+(d.base-nrNow);
+ $('gHit').textContent = d.pre?'Already':pc(d.hit,d.N); $('gWhen').textContent = d.pre?'–':(d.when?'Game '+d.when:'–'); render(); }
+const svg=$('psvg'), fig=$('pfig'), tip=$('tip');
+function render(hx){ if(!PD) return; const d=PD, W=fig.clientWidth, H=fig.clientHeight, sm=W<520;
+ const m={l:sm?30:40,r:12,t:22,b:sm?44:48}; const iw=W-m.l-m.r, ih=H-m.t-m.b;
+ const ymax=Math.max(35, ...d.q90, ...d.P)+2; const X=g=>m.l+(g-1)/37*iw, Y=v=>m.t+ih-v/ymax*ih;
+ let o=''; const step=ymax>60?20:ymax>35?10:5;
+ for(let v=0;v<=ymax;v+=step) o+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end" font-size="13" fill="var(--mute)">${v}</text>`;
+ for(let g=1;g<=38;g++){ if(sm? (g===1||g%5===0||g===38) : true) o+=`<text x="${X(g)}" y="${H-m.b+18}" text-anchor="middle" font-size="${sm?13:12}" fill="var(--mute)">${g}</text>`; }
+ // no-return step line
+ let nr=''; for(let g=8;g<=38;g++){ const v=NR[g]; nr+= g===8?`M${X(g)},${Y(v)}`:`H${X(g)}V${Y(v)}`; }
+ o+=`<path d="${nr}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 4"/>`;
+ // projection band + median
+ if(d.q50.length){ const xs=d.q50.map((_,j)=>X(d.n0+j+1)); const x0=X(Math.max(1,d.n0)), b=d.base;
+  const up=[`${x0},${Y(b)}`,...xs.map((x,j)=>`${x},${Y(d.q90[j])}`)], dn=[...xs.map((x,j)=>`${x},${Y(d.q10[j])}`).reverse(),`${x0},${Y(b)}`];
+  o+=`<polygon points="${up.concat(dn).join(' ')}" fill="var(--red)" opacity=".14"/>`;
+  o+=`<polyline points="${[`${x0},${Y(b)}`,...xs.map((x,j)=>`${x},${Y(d.q50[j])}`)].join(' ')}" fill="none" stroke="var(--red)" stroke-width="2" stroke-dasharray="5 4" opacity=".85"/>`;
+  const last=d.q50.length-1; o+=`<text x="${X(38)-4}" y="${Y(d.q50[last])-8}" text-anchor="end" font-size="13" fill="var(--red)">${d.q50[last]} pts</text>`; }
+ // actual path
+ if(d.P.length){ o+=`<polyline points="${d.P.map((v,i)=>`${X(i+1)},${Y(v)}`).join(' ')}" fill="none" stroke="var(--red)" stroke-width="3" stroke-linejoin="round"/>`;
+  o+=d.P.map((v,i)=>`<circle cx="${X(i+1)}" cy="${Y(v)}" r="${sm?3.5:5}" fill="var(--red)"/>`).join('');
+  o+=`<text x="${X(d.n0)}" y="${Y(d.base)-12}" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">${d.base} pts</text>`; }
+ o+=`<text x="${m.l+iw/2}" y="${H-4}" text-anchor="middle" font-size="13" fill="var(--mute)">Games played</text>`;
+ if(hx){ o+=`<line x1="${X(hx)}" x2="${X(hx)}" y1="${m.t}" y2="${m.t+ih}" stroke="var(--mute)" stroke-width="1"/>`; }
+ svg.innerHTML=o;
+ if(hx){ const rows=[`<b>Game ${hx}</b>`]; if(hx<=d.n0) rows.push(teams[sel]+': '+d.P[hx-1]+' pts'); else { const j=hx-d.n0-1; if(j>=0&&j<d.q50.length) rows.push('Simulated: '+d.q50[j]+' pts (80%: '+d.q10[j]+'–'+d.q90[j]+')'); }
+  if(NR[hx]!==undefined) rows.push('No-return line: '+NR[hx]+' pts'); else rows.push('No-return line starts at game 8');
+  tip.innerHTML=rows.join('<br>'); tip.style.display='block'; const tw=tip.offsetWidth; let lx=X(hx)+12; if(lx+tw>W) lx=X(hx)-tw-12; tip.style.left=Math.max(0,lx)+'px'; tip.style.top=m.t+'px'; } else tip.style.display='none';
+ fig._X={m,iw}; }
+const hov=e=>{ if(!fig._X) return; const r=fig.getBoundingClientRect(), {m,iw}=fig._X; const g=Math.round((e.clientX-r.left-m.l)/iw*37)+1; render(Math.min(38,Math.max(1,g))); };
+fig.addEventListener('pointermove',hov); fig.addEventListener('pointerdown',hov); fig.addEventListener('pointerleave',()=>render());
+const pro=new ResizeObserver(()=>render()); pro.observe(fig);
+$('team').innerHTML=teams.map((t,i)=>`<option value="${i}"${i===sel?' selected':''}>${esc(FULL[t]||t)}</option>`).join('');
+$('labs').innerHTML=Array.from({length:20},(_,k)=>`<span class="${[0,4,9,14,17,19].includes(k)?'k':''}">${k+1}</span>`).join('');
+const wl=()=>{const v=+$('w').value; $('wv').textContent=v===0?'Form only':v<30?'Mostly form':v<55?'Balanced':v<80?'More squad':'Squad heavy';};
+$('team').addEventListener('change',e=>{sel=+e.target.value; draw();});
+$('tb').addEventListener('click',e=>{const tr=e.target.closest('tr'); if(!tr) return; sel=+tr.dataset.i; $('team').value=sel; draw(); window.scrollTo({top:0,behavior:'smooth'});});
+$('w').addEventListener('input',wl); $('w').addEventListener('change',()=>run(false));
+$('run').addEventListener('click',()=>run(true));
+const ud=new Date(R.updated); const uds=isNaN(ud)?'':ud.toLocaleString('en-GB',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'});
+if(!String(R.source).startsWith('football-data')) $('upd2').dataset.src=1;
+$('upd2').textContent=(R.source&&!String(R.source).startsWith('football-data')?'Results so far from '+R.source+'. ':'')+'Results checked automatically twice a day. '+R.matches.length+' matches played. Last update: '+uds+'.';
+$('sub').textContent='The rest of the Premier League season played out 1,000 times, using this season\u2019s results and each squad\u2019s player ratings. Results up to date as of '+uds+'.';
+wl(); run(false);
+})();
+</script>
+</body>
+</html>
