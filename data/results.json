@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T10:42:46Z",
+ "updated": "2026-12-06T04:18:41Z",
  "source": "football-data.org",
  "matches": [
   {
@@ -1039,6 +1039,62 @@
    "date": "2026-12-03T20:00:00Z",
    "home": "Tottenham",
    "away": "Fulham",
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "md": 14,
+   "date": "2026-12-05T12:30:00Z",
+   "home": "Chelsea",
+   "away": "Liverpool",
+   "hg": 3,
+   "ag": 0
+  },
+  {
+   "md": 14,
+   "date": "2026-12-05T15:00:00Z",
+   "home": "Leeds",
+   "away": "Ipswich",
+   "hg": 2,
+   "ag": 1
+  },
+  {
+   "md": 14,
+   "date": "2026-12-05T15:00:00Z",
+   "home": "Bournemouth",
+   "away": "Hull",
+   "hg": 0,
+   "ag": 2
+  },
+  {
+   "md": 14,
+   "date": "2026-12-05T15:00:00Z",
+   "home": "Aston Villa",
+   "away": "Crystal Palace",
+   "hg": 3,
+   "ag": 3
+  },
+  {
+   "md": 14,
+   "date": "2026-12-05T16:35:00Z",
+   "home": "Man Utd",
+   "away": "Coventry",
+   "hg": 3,
+   "ag": 1
+  },
+  {
+   "md": 14,
+   "date": "2026-12-05T17:30:00Z",
+   "home": "Nottm Forest",
+   "away": "Brighton",
+   "hg": 0,
+   "ag": 0
+  },
+  {
+   "md": 14,
+   "date": "2026-12-05T20:00:00Z",
+   "home": "Brentford",
+   "away": "Man City",
    "hg": 1,
    "ag": 1
   }
