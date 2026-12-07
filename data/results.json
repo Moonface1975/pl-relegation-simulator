@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T16:19:36Z",
+ "updated": "2026-12-07T04:38:40Z",
  "source": "football-data.org",
  "matches": [
   {
@@ -1113,6 +1113,14 @@
    "away": "Fulham",
    "hg": 2,
    "ag": 2
+  },
+  {
+   "md": 14,
+   "date": "2026-12-06T16:30:00Z",
+   "home": "Tottenham",
+   "away": "Arsenal",
+   "hg": 1,
+   "ag": 1
   }
  ]
 }
