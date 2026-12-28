@@ -41,6 +41,8 @@ input[type=range]{width:100%;accent-color:var(--red);min-height:44px}
 button{min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer}
 button.alt{background:transparent;color:var(--ink)}
 button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.chk{display:flex;gap:10px;align-items:center;font-weight:500;min-height:44px;margin:4px 0 0;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--red)}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
 .status{color:var(--mute);font-size:14px}
 .strip{border:1px solid var(--line);border-radius:12px;padding:18px 16px 12px;background:var(--soft)}
@@ -104,6 +106,10 @@ textarea{width:100%;min-height:130px;padding:10px;border:1px solid var(--line);b
    <label for="w">How much to trust squad quality</label>
    <input type="range" id="w" min="0" max="100" step="5" value="40">
    <div class="ends"><span>Form only</span><span id="wv">Balanced</span><span>Squad heavy</span></div>
+   <label for="ded">Man City points deduction</label>
+   <input type="range" id="ded" min="0" max="100" step="5" value="0">
+   <div class="ends"><span>None</span><span id="dv">No deduction</span><span>100</span></div>
+   <label class="chk"><input type="checkbox" id="exp"> Expel Man City instead</label>
    <div class="row"><button id="run">Run 1,000 seasons</button><span class="status" id="status"></span></div>
   </div>
   <div class="strip">
@@ -145,6 +151,7 @@ textarea{width:100%;min-height:130px;padding:10px;border:1px solid var(--line);b
   <p><b id="upd2" style="color:var(--ink)"></b></p>
   <p>Each club gets an attack and a defence rating from the goals it has scored and conceded this season, with home advantage. Ratings are pulled towards a starting point set by squad quality: the average EA Sports FC 27 rating of the club's best keeper and best 14 outfield players. The slider sets how hard that pull is.</p>
   <p>Every unplayed fixture is then played with goals drawn at random from those ratings, and the ratings themselves are varied between seasons to reflect how unsure they are. Ties are split on goal difference, then goals scored.</p>
+  <p>Man City were found guilty on 114 of 115 Premier League charges in September 2026 and appealed. The appeal decision is due around 20 January 2027; if it fails, a separate hearing sets the sanction. The deduction slider takes points off City now and plays out the rest of the season. "Expel" puts City in a relegation place but keeps their results so far in the table; a real expulsion might wipe them instead.</p>
   <p>The grey line follows whichever club finishes 17th, the last safe place, in each simulated season, and averages its points after each game. Up to today it uses that club's real results. Clubs with a game in hand make it slightly bumpy.</p>
   <p>The point-of-no-return line comes from ClearCut's own chart and hasn't been checked against the full Premier League record here. It starts at game 8. The shaded band plays each club's remaining fixtures in the simulation's order, not the real calendar, so treat its shape as a guide. The end point is exact.</p>
   <p>With 1,000 seasons, each percentage is accurate to about 1.5 points either way. For comparison, Opta's model put United's relegation chance at 38% on 30 November.</p>
@@ -203,7 +210,7 @@ function run(newSeed){
  const p1=R.matches.map((m,i)=>{const h=name(m.home), a=name(m.away); return (h in ix && a in ix)?[ix[h],m.hg,m.ag,ix[a],i]:null;}).filter(Boolean); const p2={out:[],bad:[]};
  const seen=new Set(), M=[]; const dup=[];
  for(const m of [...p1,...p2.out]){const k=m[0]+'-'+m[3]; if(seen.has(k)){dup.push(teams[m[0]]+' v '+teams[m[3]]);continue;} seen.add(k); M.push(m);}
- const w=+$('w').value/100;
+ const w=+$('w').value/100, mc=ix['Man City'], exp=$('exp').checked, ded=exp?0:+$('ded').value;
  // calibrate: how much one squad-rating point is worth in this season's results
  const f0=fit(M,0.5,new Array(T).fill(0)); const net=teams.map((_,i)=>f0.p[2+i]+f0.p[2+T+i]);
  const nm=net.reduce((s,x)=>s+x,0)/T; let sxy=0,sxx=0; for(let i=0;i<T;i++){sxy+=z[i]*(net[i]-nm); sxx+=z[i]*z[i];}
@@ -214,6 +221,8 @@ function run(newSeed){
  for(const [h,x,y,a] of M){gf0[h]+=x;ga0[h]+=y;gf0[a]+=y;ga0[a]+=x; if(x>y)pts0[h]+=3; else if(x<y)pts0[a]+=3; else {pts0[h]++;pts0[a]++;}}
  const hist=teams.map(()=>[]); [...M].sort((x,y)=>x[4]-y[4]).forEach(([h,x,y,a])=>{const ph=x>y?3:x===y?1:0, pa=x<y?3:x===y?1:0; hist[h].push(ph); hist[a].push(pa);});
  const path=hist.map(r=>{let c=0; return r.map(v=>c+=v);});
+ if(ded&&path[mc].length) path[mc][path[mc].length-1]-=ded;
+ pts0[mc]-=ded;
  const rem=[]; for(let h=0;h<T;h++)for(let a=0;a<T;a++) if(h!==a&&!seen.has(h+'-'+a)) rem.push([h,a]);
  seed = newSeed ? (Math.random()*1e9)|0 : 1;
  const N=1000, pos=Array.from({length:T},()=>new Array(21).fill(0)), sumP=new Array(T).fill(0), allP=Array.from({length:T},()=>[]);
@@ -229,11 +238,11 @@ function run(newSeed){
     rp[2*k]=x>y?3:x===y?1:0; rp[2*k+1]=x<y?3:x===y?1:0;
     gf[h]+=x;ga[h]+=y;gf[a]+=y;ga[a]+=x; if(x>y)pts[h]+=3; else if(x<y)pts[a]+=3; else {pts[h]++;pts[a]++;} }
    for(let t=0;t<T;t++){const g=gi[t], L2=g.length; for(let j=0;j<L2;j++) gp[t][s*L2+j]=rp[2*g[j][0]+g[j][1]];}
-   const tb=teams.map(()=>rnd()); const ord=[...Array(T).keys()].sort((i,j)=>pts[j]-pts[i]||(gf[j]-ga[j])-(gf[i]-ga[i])||gf[j]-gf[i]||tb[j]-tb[i]);
+   const tb=teams.map(()=>rnd()); const xp=k=>exp&&k===mc?1:0; const ord=[...Array(T).keys()].sort((i,j)=>xp(i)-xp(j)||pts[j]-pts[i]||(gf[j]-ga[j])-(gf[i]-ga[i])||gf[j]-gf[i]||tb[j]-tb[i]);
    s17[s]=ord[16]; ord.forEach((t,k)=>pos[t][k+1]++); for(let t=0;t<T;t++){sumP[t]+=pts[t]; allP[t].push(pts[t]);} }
   $('status').textContent = s<N ? 'Simulating… '+s+' of '+N : rem.length+' fixtures left, '+N+' seasons run';
   if(s<N) setTimeout(chunk,0); else { const avg17=[]; for(let g=1;g<=38;g++){ let tot=0; for(let q=0;q<N;q++){ const t=s17[q], P=path[t], n0=P.length, G=gi[t].length; let c=n0?P[Math.min(g,n0)-1]:0; if(g>n0){ for(let j=0;j<g-n0&&j<G;j++) c+=gp[t][q*G+j]; } tot+=c; } avg17.push(tot/N); }
-   res={pos,sumP,allP,pts0,N,path,gp,gi,avg17}; busy=false; $('run').disabled=false; draw(); }
+   res={pos,sumP,allP,pts0,N,path,gp,gi,avg17,ded,exp,mc}; busy=false; $('run').disabled=false; draw(); }
  };
  chunk();
 }
@@ -252,7 +261,7 @@ function draw(){ if(!res) return; const {pos,sumP,allP,pts0,N}=res; const t=sel;
  const avgPos=i=>pos[i].reduce((s,c,k)=>s+c*k,0)/N;
  const order=[...Array(T).keys()].sort((a,b)=>avgPos(a)-avgPos(b));
  $('tb').innerHTML=order.map((i,r)=>{const rl=pos[i][18]+pos[i][19]+pos[i][20], t4=pos[i][1]+pos[i][2]+pos[i][3]+pos[i][4];
-  return `<tr data-i="${i}" class="${i===sel?'sel':''}"><td>${r+1}</td><td>${esc(teams[i])}</td><td>${pts0[i]}</td><td class="hide-s">${sq[i].toFixed(1)}</td><td>${Math.round(sumP[i]/N)}</td><td class="hide-s">${pc(t4,N)}</td><td>${pc(rl,N)}<span class="meter"><i style="width:${100*rl/N}%"></i></span></td></tr>`;}).join('');
+  return `<tr data-i="${i}" class="${i===sel?'sel':''}"><td>${r+1}</td><td>${esc(teams[i])}${i===res.mc&&res.exp?' <span class="small">expelled</span>':i===res.mc&&res.ded?' <span class="small">−'+res.ded+'</span>':''}</td><td>${pts0[i]}</td><td class="hide-s">${sq[i].toFixed(1)}</td><td>${Math.round(sumP[i]/N)}</td><td class="hide-s">${pc(t4,N)}</td><td>${pc(rl,N)}<span class="meter"><i style="width:${100*rl/N}%"></i></span></td></tr>`;}).join('');
 }
 
 let PD=null;
@@ -306,6 +315,9 @@ $('labs').innerHTML=Array.from({length:20},(_,k)=>`<span class="${[0,4,9,14,17,1
 const wl=()=>{const v=+$('w').value; $('wv').textContent=v===0?'Form only':v<30?'Mostly form':v<55?'Balanced':v<80?'More squad':'Squad heavy';};
 $('team').addEventListener('change',e=>{sel=+e.target.value; draw();});
 $('tb').addEventListener('click',e=>{const tr=e.target.closest('tr'); if(!tr) return; sel=+tr.dataset.i; $('team').value=sel; draw(); window.scrollTo({top:0,behavior:'smooth'});});
+const dl=()=>{const v=+$('ded').value; $('dv').textContent=$('exp').checked?'Expelled':v?'−'+v+' points':'No deduction'; $('ded').disabled=$('exp').checked;};
+$('ded').addEventListener('input',dl); $('ded').addEventListener('change',()=>run(false));
+$('exp').addEventListener('change',()=>{dl(); run(false);});
 $('w').addEventListener('input',wl); $('w').addEventListener('change',()=>run(false));
 $('run').addEventListener('click',()=>run(true));
 const ud=new Date(R.updated); const uds=isNaN(ud)?'':ud.toLocaleString('en-GB',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'});
