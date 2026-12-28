@@ -151,7 +151,7 @@ textarea{width:100%;min-height:130px;padding:10px;border:1px solid var(--line);b
   <p><b id="upd2" style="color:var(--ink)"></b></p>
   <p>Each club gets an attack and a defence rating from the goals it has scored and conceded this season, with home advantage. Ratings are pulled towards a starting point set by squad quality: the average EA Sports FC 27 rating of the club's best keeper and best 14 outfield players. The slider sets how hard that pull is.</p>
   <p>Every unplayed fixture is then played with goals drawn at random from those ratings, and the ratings themselves are varied between seasons to reflect how unsure they are. Ties are split on goal difference, then goals scored.</p>
-  <p>Man City were found guilty on 114 of 115 Premier League charges in September 2026 and appealed. The appeal decision is due around 20 January 2027; if it fails, a separate hearing sets the sanction. The deduction slider takes points off City now and plays out the rest of the season. "Expel" puts City in a relegation place but keeps their results so far in the table; a real expulsion might wipe them instead.</p>
+  <p>Man City were found guilty on 114 of 115 Premier League charges in September 2026 and appealed. The appeal decision is due around 20 January 2027; if it fails, a separate hearing sets the sanction. The deduction slider takes points off City now and plays out the rest of the season. "Expel" follows Premier League Rule C.15: City's results are wiped from the table, every club loses the points it won or dropped against them, and only two other clubs go down.</p>
   <p>The grey line follows whichever club finishes 17th, the last safe place, in each simulated season, and averages its points after each game. Up to today it uses that club's real results. Clubs with a game in hand make it slightly bumpy.</p>
   <p>The point-of-no-return line comes from ClearCut's own chart and hasn't been checked against the full Premier League record here. It starts at game 8. The shaded band plays each club's remaining fixtures in the simulation's order, not the real calendar, so treat its shape as a guide. The end point is exact.</p>
   <p>With 1,000 seasons, each percentage is accurate to about 1.5 points either way. For comparison, Opta's model put United's relegation chance at 38% on 30 November.</p>
@@ -210,7 +210,8 @@ function run(newSeed){
  const p1=R.matches.map((m,i)=>{const h=name(m.home), a=name(m.away); return (h in ix && a in ix)?[ix[h],m.hg,m.ag,ix[a],i]:null;}).filter(Boolean); const p2={out:[],bad:[]};
  const seen=new Set(), M=[]; const dup=[];
  for(const m of [...p1,...p2.out]){const k=m[0]+'-'+m[3]; if(seen.has(k)){dup.push(teams[m[0]]+' v '+teams[m[3]]);continue;} seen.add(k); M.push(m);}
- const w=+$('w').value/100, mc=ix['Man City'], exp=$('exp').checked, ded=exp?0:+$('ded').value;
+ const mc=ix['Man City'], exp=$('exp').checked; if(exp){ for(let k=M.length-1;k>=0;k--) if(M[k][0]===mc||M[k][3]===mc) M.splice(k,1); }
+ const w=+$('w').value/100, ded=exp?0:+$('ded').value;
  // calibrate: how much one squad-rating point is worth in this season's results
  const f0=fit(M,0.5,new Array(T).fill(0)); const net=teams.map((_,i)=>f0.p[2+i]+f0.p[2+T+i]);
  const nm=net.reduce((s,x)=>s+x,0)/T; let sxy=0,sxx=0; for(let i=0;i<T;i++){sxy+=z[i]*(net[i]-nm); sxx+=z[i]*z[i];}
@@ -223,7 +224,7 @@ function run(newSeed){
  const path=hist.map(r=>{let c=0; return r.map(v=>c+=v);});
  if(ded&&path[mc].length) path[mc][path[mc].length-1]-=ded;
  pts0[mc]-=ded;
- const rem=[]; for(let h=0;h<T;h++)for(let a=0;a<T;a++) if(h!==a&&!seen.has(h+'-'+a)) rem.push([h,a]);
+ const rem=[]; for(let h=0;h<T;h++)for(let a=0;a<T;a++) if(h!==a&&!seen.has(h+'-'+a)&&!(exp&&(h===mc||a===mc))) rem.push([h,a]);
  seed = newSeed ? (Math.random()*1e9)|0 : 1;
  const N=1000, pos=Array.from({length:T},()=>new Array(21).fill(0)), sumP=new Array(T).fill(0), allP=Array.from({length:T},()=>[]);
  const gi=teams.map(()=>[]); rem.forEach(([h,a],k)=>{gi[h].push([k,0]); gi[a].push([k,1]);});
@@ -261,7 +262,7 @@ function draw(){ if(!res) return; const {pos,sumP,allP,pts0,N}=res; const t=sel;
  const avgPos=i=>pos[i].reduce((s,c,k)=>s+c*k,0)/N;
  const order=[...Array(T).keys()].sort((a,b)=>avgPos(a)-avgPos(b));
  $('tb').innerHTML=order.map((i,r)=>{const rl=pos[i][18]+pos[i][19]+pos[i][20], t4=pos[i][1]+pos[i][2]+pos[i][3]+pos[i][4];
-  return `<tr data-i="${i}" class="${i===sel?'sel':''}"><td>${r+1}</td><td>${esc(teams[i])}${i===res.mc&&res.exp?' <span class="small">expelled</span>':i===res.mc&&res.ded?' <span class="small">−'+res.ded+'</span>':''}</td><td>${pts0[i]}</td><td class="hide-s">${sq[i].toFixed(1)}</td><td>${Math.round(sumP[i]/N)}</td><td class="hide-s">${pc(t4,N)}</td><td>${pc(rl,N)}<span class="meter"><i style="width:${100*rl/N}%"></i></span></td></tr>`;}).join('');
+  return `<tr data-i="${i}" class="${i===sel?'sel':''}"><td>${r+1}</td><td>${esc(teams[i])}${i===res.mc&&res.exp?' <span class="small">expelled</span>':i===res.mc&&res.ded?' <span class="small">−'+res.ded+'</span>':''}</td><td>${i===res.mc&&res.exp?'–':pts0[i]}</td><td class="hide-s">${sq[i].toFixed(1)}</td><td>${Math.round(sumP[i]/N)}</td><td class="hide-s">${pc(t4,N)}</td><td>${pc(rl,N)}<span class="meter"><i style="width:${100*rl/N}%"></i></span></td></tr>`;}).join('');
 }
 
 let PD=null;
