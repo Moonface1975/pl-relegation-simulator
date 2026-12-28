@@ -74,6 +74,7 @@ textarea{width:100%;min-height:130px;padding:10px;border:1px solid var(--line);b
 .legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--mute);margin:0 0 10px}
 .legend i{display:inline-block;width:22px;height:0;vertical-align:middle;margin-right:6px;border-top:3px solid var(--red)}
 .legend i.nr{border-top:2px dashed var(--ink)}.legend i.pj{border-top:2px dashed var(--red);opacity:.8}
+.legend i.s17{border-top:3px solid var(--slate)}
 .legend i.bd{height:10px;border:0;background:var(--red);opacity:.18}
 .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.4;padding:8px 10px;border-radius:8px;white-space:nowrap;display:none;z-index:2}
 .kv2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 0}
@@ -119,7 +120,7 @@ textarea{width:100%;min-height:130px;padding:10px;border:1px solid var(--line);b
  <h2 id="pT">How close are Man Utd to a relegation no team has ever escaped?</h2>
  <p class="small" style="margin-top:0">Points after each game played. Below the dashed line, no Premier League team has ever stayed up. Hover or drag across the chart for the detail.</p>
  <div class="ptrack">
-  <div class="legend"><span><i></i><span id="lgT">Man Utd 2026–27</span></span><span><i class="nr"></i>Historical point of no return</span><span><i class="pj"></i>Simulated median</span><span><i class="bd"></i>80% of simulated seasons</span></div>
+  <div class="legend"><span><i></i><span id="lgT">Man Utd 2026–27</span></span><span><i class="nr"></i>Historical point of no return</span><span><i class="s17"></i>Average path of the team finishing 17th</span><span><i class="pj"></i>Simulated median</span><span><i class="bd"></i>80% of simulated seasons</span></div>
   <div class="pfig" id="pfig"><svg id="psvg" role="img" aria-label="Cumulative points chart"></svg><div class="tip" id="tip"></div></div>
   <div class="kv2">
    <div><b id="gNow">–</b><span>points above the line now</span></div>
@@ -144,6 +145,7 @@ textarea{width:100%;min-height:130px;padding:10px;border:1px solid var(--line);b
   <p><b id="upd2" style="color:var(--ink)"></b></p>
   <p>Each club gets an attack and a defence rating from the goals it has scored and conceded this season, with home advantage. Ratings are pulled towards a starting point set by squad quality: the average EA Sports FC 27 rating of the club's best keeper and best 14 outfield players. The slider sets how hard that pull is.</p>
   <p>Every unplayed fixture is then played with goals drawn at random from those ratings, and the ratings themselves are varied between seasons to reflect how unsure they are. Ties are split on goal difference, then goals scored.</p>
+  <p>The grey line follows whichever club finishes 17th, the last safe place, in each simulated season, and averages its points after each game. Up to today it uses that club's real results. Clubs with a game in hand make it slightly bumpy.</p>
   <p>The point-of-no-return line comes from ClearCut's own chart and hasn't been checked against the full Premier League record here. It starts at game 8. The shaded band plays each club's remaining fixtures in the simulation's order, not the real calendar, so treat its shape as a guide. The end point is exact.</p>
   <p>With 1,000 seasons, each percentage is accurate to about 1.5 points either way. For comparison, Opta's model put United's relegation chance at 38% on 30 November.</p>
   <p class="small">Data provided by <a href="https://www.football-data.org">football-data.org</a>. Player ratings from <a href="https://www.ea.com/games/ea-sports-fc/ratings">EA Sports FC 27</a> at launch. Built by ClearCut Insights.</p>
@@ -217,6 +219,7 @@ function run(newSeed){
  const N=1000, pos=Array.from({length:T},()=>new Array(21).fill(0)), sumP=new Array(T).fill(0), allP=Array.from({length:T},()=>[]);
  const gi=teams.map(()=>[]); rem.forEach(([h,a],k)=>{gi[h].push([k,0]); gi[a].push([k,1]);});
  const gp=teams.map((_,t)=>new Int8Array(N*gi[t].length)); const rp=new Int8Array(rem.length*2);
+ const s17=new Int8Array(N);
  let s=0;
  const chunk=()=>{
   for(let c=0;c<100&&s<N;c++,s++){
@@ -227,9 +230,10 @@ function run(newSeed){
     gf[h]+=x;ga[h]+=y;gf[a]+=y;ga[a]+=x; if(x>y)pts[h]+=3; else if(x<y)pts[a]+=3; else {pts[h]++;pts[a]++;} }
    for(let t=0;t<T;t++){const g=gi[t], L2=g.length; for(let j=0;j<L2;j++) gp[t][s*L2+j]=rp[2*g[j][0]+g[j][1]];}
    const tb=teams.map(()=>rnd()); const ord=[...Array(T).keys()].sort((i,j)=>pts[j]-pts[i]||(gf[j]-ga[j])-(gf[i]-ga[i])||gf[j]-gf[i]||tb[j]-tb[i]);
-   ord.forEach((t,k)=>pos[t][k+1]++); for(let t=0;t<T;t++){sumP[t]+=pts[t]; allP[t].push(pts[t]);} }
+   s17[s]=ord[16]; ord.forEach((t,k)=>pos[t][k+1]++); for(let t=0;t<T;t++){sumP[t]+=pts[t]; allP[t].push(pts[t]);} }
   $('status').textContent = s<N ? 'Simulating… '+s+' of '+N : rem.length+' fixtures left, '+N+' seasons run';
-  if(s<N) setTimeout(chunk,0); else { res={pos,sumP,allP,pts0,N,path,gp,gi}; busy=false; $('run').disabled=false; draw(); }
+  if(s<N) setTimeout(chunk,0); else { const avg17=[]; for(let g=1;g<=38;g++){ let tot=0; for(let q=0;q<N;q++){ const t=s17[q], P=path[t], n0=P.length, G=gi[t].length; let c=n0?P[Math.min(g,n0)-1]:0; if(g>n0){ for(let j=0;j<g-n0&&j<G;j++) c+=gp[t][q*G+j]; } tot+=c; } avg17.push(tot/N); }
+   res={pos,sumP,allP,pts0,N,path,gp,gi,avg17}; busy=false; $('run').disabled=false; draw(); }
  };
  chunk();
 }
@@ -274,6 +278,8 @@ function render(hx){ if(!PD) return; const d=PD, W=fig.clientWidth, H=fig.client
  // no-return step line
  let nr=''; for(let g=8;g<=38;g++){ const v=NR[g]; nr+= g===8?`M${X(g)},${Y(v)}`:`H${X(g)}V${Y(v)}`; }
  o+=`<path d="${nr}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 4"/>`;
+ // average 17th-placed team
+ { const a=res.avg17; o+=`<polyline points="${a.map((v,i)=>`${X(i+1)},${Y(v)}`).join(' ')}" fill="none" stroke="var(--slate)" stroke-width="2.5" opacity=".9"/>`; }
  // projection band + median
  if(d.q50.length){ const xs=d.q50.map((_,j)=>X(d.n0+j+1)); const x0=X(Math.max(1,d.n0)), b=d.base;
   const up=[`${x0},${Y(b)}`,...xs.map((x,j)=>`${x},${Y(d.q90[j])}`)], dn=[...xs.map((x,j)=>`${x},${Y(d.q10[j])}`).reverse(),`${x0},${Y(b)}`];
@@ -288,6 +294,7 @@ function render(hx){ if(!PD) return; const d=PD, W=fig.clientWidth, H=fig.client
  if(hx){ o+=`<line x1="${X(hx)}" x2="${X(hx)}" y1="${m.t}" y2="${m.t+ih}" stroke="var(--mute)" stroke-width="1"/>`; }
  svg.innerHTML=o;
  if(hx){ const rows=[`<b>Game ${hx}</b>`]; if(hx<=d.n0) rows.push(teams[sel]+': '+d.P[hx-1]+' pts'); else { const j=hx-d.n0-1; if(j>=0&&j<d.q50.length) rows.push('Simulated: '+d.q50[j]+' pts (80%: '+d.q10[j]+'–'+d.q90[j]+')'); }
+  rows.push('Average 17th-placed team: '+res.avg17[hx-1].toFixed(1)+' pts');
   if(NR[hx]!==undefined) rows.push('No-return line: '+NR[hx]+' pts'); else rows.push('No-return line starts at game 8');
   tip.innerHTML=rows.join('<br>'); tip.style.display='block'; const tw=tip.offsetWidth; let lx=X(hx)+12; if(lx+tw>W) lx=X(hx)-tw-12; tip.style.left=Math.max(0,lx)+'px'; tip.style.top=m.t+'px'; } else tip.style.display='none';
  fig._X={m,iw}; }
