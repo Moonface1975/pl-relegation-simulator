@@ -2,9 +2,9 @@ name: Update results and publish
 
 on:
   schedule:
-    # Twice a day: about 07:13 and 23:43 UK time in winter (cron runs in UTC)
-    - cron: "13 7 * * *"
-    - cron: "43 23 * * *"
+    # Every 15 minutes from 11:00 to 23:45 UTC (midday to midnight UK time in winter), plus once overnight
+    - cron: "*/15 11-23 * * *"
+    - cron: "17 3 * * *"
   push:
     branches: [main]
   workflow_dispatch: {}
@@ -21,6 +21,8 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    outputs:
+      publish: ${{ steps.commit.outputs.publish }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,21 +34,30 @@ jobs:
           FOOTBALL_DATA_KEY: ${{ secrets.FOOTBALL_DATA_KEY }}
         run: python scripts/update_results.py
       - name: Commit if changed
-        if: github.event_name != 'push'
+        id: commit
         run: |
-          if git diff --quiet; then echo "Nothing to commit"; exit 0; fi
+          if git diff --quiet; then
+            echo "Nothing new"
+            # Scheduled runs with no new results don't republish
+            if [ "${{ github.event_name }}" = "schedule" ]; then echo "publish=false" >> "$GITHUB_OUTPUT"; else echo "publish=true" >> "$GITHUB_OUTPUT"; fi
+            exit 0
+          fi
           git config user.name "results-bot"
           git config user.email "results-bot@users.noreply.github.com"
           git add data/results.json
           git commit -m "Update results"
           git push
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+          echo "publish=true" >> "$GITHUB_OUTPUT"
+      - if: steps.commit.outputs.publish == 'true'
+        uses: actions/configure-pages@v5
+      - if: steps.commit.outputs.publish == 'true'
+        uses: actions/upload-pages-artifact@v3
         with:
           path: .
 
   deploy:
     needs: update
+    if: needs.update.outputs.publish == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

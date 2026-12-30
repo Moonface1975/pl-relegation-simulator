@@ -113,7 +113,9 @@ textarea{width:100%;min-height:130px;padding:10px;border:1px solid var(--line);b
    <input type="range" id="ded" min="0" max="100" step="5" value="0">
    <div class="ends"><span>None</span><span id="dv">No deduction</span><span>100</span></div>
    <label class="chk"><input type="checkbox" id="exp"> Expel Man City instead</label>
-   <div class="row"><button id="run">Run 1,000 seasons</button><span class="status" id="status"></span></div>
+   <div class="row"><button id="run">Run 1,000 seasons</button><button class="alt" id="chk">Check for new results</button></div>
+   <div class="status" id="status" style="margin-top:8px"></div>
+   <div class="status" id="chkmsg"></div>
   </div>
   <div class="strip">
    <h3 id="stripT">Where they finish</h3>
@@ -328,10 +330,18 @@ const hll=()=>{$('hv').textContent=['All games equal','A bit more recent','Recen
 $('hl').addEventListener('input',hll); $('hl').addEventListener('change',()=>run(false)); hll();
 $('w').addEventListener('input',wl); $('w').addEventListener('change',()=>run(false));
 $('run').addEventListener('click',()=>run(true));
-const ud=new Date(R.updated); const uds=isNaN(ud)?'':ud.toLocaleString('en-GB',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'});
-if(!String(R.source).startsWith('football-data')) $('upd2').dataset.src=1;
-$('upd2').textContent=(R.source&&!String(R.source).startsWith('football-data')?'Results so far from '+R.source+'. ':'')+'Results checked automatically twice a day. '+R.matches.length+' matches played. Last update: '+uds+'.';
-$('sub').textContent='The rest of the Premier League season played out 1,000 times, using this season\u2019s results and each squad\u2019s player ratings. Results up to date as of '+uds+'.';
+const stamp=()=>{const u=new Date(R.updated); return isNaN(u)?'':u.toLocaleString('en-GB',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'});};
+$('chk').addEventListener('click',async()=>{ if(busy) return; const b=$('chk'); b.disabled=true; $('chkmsg').textContent='Checking…';
+ try{ const r=await fetch('data/results.json?t='+Date.now(),{cache:'no-store'}); if(!r.ok) throw 0; const n=await r.json();
+  const added=n.matches.length-R.matches.length;
+  if(n.updated!==R.updated||added){ R=n; setStamps(); $('chkmsg').textContent=(added>0?added+' new result'+(added>1?'s':''):'Results updated')+'. Re-running…'; run(false); }
+  else $('chkmsg').textContent='No new results since '+stamp()+'. Results are fetched every 15 minutes from midday to midnight.';
+ }catch(e){ $('chkmsg').textContent='Could not check just now. Try again in a minute.'; }
+ b.disabled=false; });
+function setStamps(){ const uds=stamp();
+ $('upd2').textContent='Results checked every 15 minutes from midday to midnight. '+R.matches.length+' matches played. Last update: '+uds+'.';
+ $('sub').textContent='The rest of the Premier League season played out 1,000 times, using this season\u2019s results and each squad\u2019s player ratings. Results up to date as of '+uds+'.'; }
+setStamps();
 wl(); run(false);
 })();
 </script>
