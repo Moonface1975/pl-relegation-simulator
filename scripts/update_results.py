@@ -9,6 +9,7 @@ from pathlib import Path
 SEASON = os.environ.get("SEASON", "2026")  # football-data uses the year the season starts
 KEY = os.environ.get("FOOTBALL_DATA_KEY", "").strip()
 OUT = Path(__file__).resolve().parent.parent / "data" / "results.json"
+FIX = Path(__file__).resolve().parent.parent / "data" / "fixtures.json"
 
 # football-data three-letter codes -> the names the simulator uses
 TLA = {"ARS": "Arsenal", "AVL": "Aston Villa", "BOU": "Bournemouth", "BRE": "Brentford",
@@ -37,13 +38,18 @@ def team(t):
 def main():
     if not KEY:
         sys.exit("FOOTBALL_DATA_KEY secret is not set")
-    url = f"https://api.football-data.org/v4/competitions/PL/matches?season={SEASON}&status=FINISHED"
+    url = f"https://api.football-data.org/v4/competitions/PL/matches?season={SEASON}"
     req = urllib.request.Request(url, headers={"X-Auth-Token": KEY})
     with urllib.request.urlopen(req, timeout=30) as r:
         data = json.load(r)
 
-    matches = []
+    matches, fixtures = [], []
     for m in data.get("matches", []):
+        if m.get("status") != "FINISHED":
+            if m.get("status") in ("SCHEDULED", "TIMED", "POSTPONED"):
+                fixtures.append({"md": m.get("matchday"), "date": m.get("utcDate"), "status": m.get("status"),
+                                 "home": team(m["homeTeam"]), "away": team(m["awayTeam"])})
+            continue
         ft = (m.get("score") or {}).get("fullTime") or {}
         if ft.get("home") is None or ft.get("away") is None:
             continue
@@ -51,6 +57,12 @@ def main():
                         "home": team(m["homeTeam"]), "away": team(m["awayTeam"]),
                         "hg": int(ft["home"]), "ag": int(ft["away"])})
     matches.sort(key=lambda x: (x["date"] or "", x["md"] or 0))
+
+    fixtures.sort(key=lambda x: (x["date"] or "", x["md"] or 0))
+    fx_old = json.loads(FIX.read_text()).get("fixtures") if FIX.exists() else None
+    if fixtures != fx_old:
+        FIX.write_text(json.dumps({"fixtures": fixtures}, indent=1))
+        print(f"Wrote {len(fixtures)} fixtures")
 
     old = json.loads(OUT.read_text()) if OUT.exists() else {"matches": []}
     # Guard against a partial or empty API reply wiping good data
