@@ -171,7 +171,7 @@ textarea{width:100%;min-height:130px;padding:10px;border:1px solid var(--line);b
   <p>Every unplayed fixture is then played with goals drawn at random from those ratings, and the ratings themselves are varied between seasons to reflect how unsure they are. Ties are split on goal difference, then goals scored.</p>
   <p>Man City were found guilty on 114 of 115 Premier League charges in September 2026 and appealed. The appeal decision is due around 20 January 2027; if it fails, a separate hearing sets the sanction. The deduction slider takes points off City now and plays out the rest of the season. "Expel" follows Premier League Rule C.15: City's results are wiped from the table, every club loses the points it won or dropped against them, and only two other clubs go down.</p>
   <p>The grey line follows whichever club finishes 17th, the last safe place, in each simulated season, and averages its points after each game. Up to today it uses that club's real results. Clubs with a game in hand make it slightly bumpy.</p>
-  <p>The point-of-no-return line comes from ClearCut's own chart and hasn't been checked against the full Premier League record here. It starts at game 8. The shaded band plays each club's remaining fixtures in the simulation's order, not the real calendar, so treat its shape as a guide. The end point is exact.</p>
+  <p>The point-of-no-return line comes from ClearCut's own chart and hasn't been checked against the full Premier League record here. It starts at game 8. The shaded band follows each club's real remaining fixtures in date order, from the Premier League schedule, so hovering over a future game shows the opponent. Postponed games sit at their original date until they're rearranged.</p>
   <p>With 1,000 seasons, each percentage is accurate to about 1.5 points either way. For comparison, Opta's model put United's relegation chance at 38% on 30 November.</p>
   <p class="small">Data provided by <a href="https://www.football-data.org">football-data.org</a>. Player ratings from <a href="https://www.ea.com/games/ea-sports-fc/ratings">EA Sports FC 27</a> at launch. Built by ClearCut Insights.</p>
  </div>
@@ -183,6 +183,8 @@ let R,S;
 try{ [R,S]=await Promise.all(['data/results.json','data/squads.json'].map(u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok) throw new Error(u); return r.json();}))); }
 catch(e){ document.getElementById('status').textContent='Could not load the data files. Try refreshing.'; return; }
 const SQUADS = S.squads;
+let FX=[]; const loadFx=async()=>{ try{ const r=await fetch('data/fixtures.json?t='+Date.now(),{cache:'no-store'}); if(r.ok) FX=(await r.json()).fixtures||[]; }catch(e){} };
+await loadFx();
 const ALIAS = {"manchester united":"Man Utd","man united":"Man Utd","man utd":"Man Utd","mufc":"Man Utd","manchester city":"Man City","man city":"Man City","spurs":"Tottenham","tottenham hotspur":"Tottenham","nottingham forest":"Nottm Forest","nott'm forest":"Nottm Forest","forest":"Nottm Forest","brighton & hove albion":"Brighton","brighton and hove albion":"Brighton","afc bournemouth":"Bournemouth","hull city":"Hull","ipswich town":"Ipswich","coventry city":"Coventry","leeds united":"Leeds","newcastle united":"Newcastle","villa":"Aston Villa","palace":"Crystal Palace","wolves":"Wolves"};
 const FULL = {"Man Utd":"Manchester United","Man City":"Manchester City","Nottm Forest":"Nottingham Forest","Tottenham":"Tottenham"};
 const NR = {8:0,9:1,10:2,11:3,12:4,13:5,14:6,15:7,16:8,17:9,18:9,19:9,20:10,21:11,22:12,23:12,24:15,25:16,26:16,27:17,28:17,29:18,30:21,31:22,32:23,33:23,34:26,35:26,36:29,37:30,38:33};
@@ -243,7 +245,9 @@ function run(newSeed){
  const path=hist.map(r=>{let c=0; return r.map(v=>c+=v);});
  if(ded&&path[mc].length) path[mc][path[mc].length-1]-=ded;
  pts0[mc]-=ded;
- const rem=[]; for(let h=0;h<T;h++)for(let a=0;a<T;a++) if(h!==a&&!seen.has(h+'-'+a)&&!(exp&&(h===mc||a===mc))) rem.push([h,a]);
+ const rem=[], inRem=new Set(), ok=(h,a)=>h!==a&&!seen.has(h+'-'+a)&&!inRem.has(h+'-'+a)&&!(exp&&(h===mc||a===mc));
+ for(const f of FX){ const h=name(f.home), a=name(f.away); if(!(h in ix)||!(a in ix)) continue; const hi=ix[h], ai=ix[a]; if(ok(hi,ai)){ rem.push([hi,ai]); inRem.add(hi+'-'+ai); } }
+ for(let h=0;h<T;h++)for(let a=0;a<T;a++) if(ok(h,a)){ rem.push([h,a]); inRem.add(h+'-'+a); }
  seed = newSeed ? (Math.random()*1e9)|0 : 1;
  const N=1000, pos=Array.from({length:T},()=>new Array(21).fill(0)), sumP=new Array(T).fill(0), allP=Array.from({length:T},()=>[]);
  const gi=teams.map(()=>[]); rem.forEach(([h,a],k)=>{gi[h].push([k,0]); gi[a].push([k,1]);});
@@ -262,7 +266,7 @@ function run(newSeed){
    s17[s]=ord[16]; ord.forEach((t,k)=>pos[t][k+1]++); for(let t=0;t<T;t++){sumP[t]+=pts[t]; allP[t].push(pts[t]);} }
   $('status').textContent = s<N ? 'Simulating… '+s+' of '+N : rem.length+' fixtures left, '+N+' seasons run';
   if(s<N) setTimeout(chunk,0); else { const avg17=[]; for(let g=1;g<=38;g++){ let tot=0; for(let q=0;q<N;q++){ const t=s17[q], P=path[t], n0=P.length, G=gi[t].length; let c=n0?P[Math.min(g,n0)-1]:0; if(g>n0){ for(let j=0;j<g-n0&&j<G;j++) c+=gp[t][q*G+j]; } tot+=c; } avg17.push(tot/N); }
-   res={pos,sumP,allP,pts0,N,path,gp,gi,avg17,ded,exp,mc}; busy=false; $('run').disabled=false; draw(); }
+   res={pos,sumP,allP,pts0,N,path,gp,gi,avg17,ded,exp,mc,rem}; busy=false; $('run').disabled=false; draw(); }
  };
  chunk();
 }
@@ -322,7 +326,7 @@ function render(hx){ if(!PD) return; const d=PD, W=fig.clientWidth, H=fig.client
  o+=`<text x="${m.l+iw/2}" y="${H-4}" text-anchor="middle" font-size="13" fill="var(--mute)">Games played</text>`;
  if(hx){ o+=`<line x1="${X(hx)}" x2="${X(hx)}" y1="${m.t}" y2="${m.t+ih}" stroke="var(--mute)" stroke-width="1"/>`; }
  svg.innerHTML=o;
- if(hx){ const rows=[`<b>Game ${hx}</b>`]; if(hx<=d.n0) rows.push(teams[sel]+': '+d.P[hx-1]+' pts'); else { const j=hx-d.n0-1; if(j>=0&&j<d.q50.length) rows.push('Simulated: '+d.q50[j]+' pts (80%: '+d.q10[j]+'–'+d.q90[j]+')'); }
+ if(hx){ const rows=[`<b>Game ${hx}</b>`]; if(hx<=d.n0) rows.push(teams[sel]+': '+d.P[hx-1]+' pts'); else { const j=hx-d.n0-1; const g=res.gi[sel][j]; if(g){ const [h,a]=res.rem[g[0]]; rows[0]+=' · '+(h===sel?teams[a]+' (h)':teams[h]+' (a)'); } if(j>=0&&j<d.q50.length) rows.push('Simulated: '+d.q50[j]+' pts (80%: '+d.q10[j]+'–'+d.q90[j]+')'); }
   rows.push('Average 17th-placed team: '+res.avg17[hx-1].toFixed(1)+' pts');
   if(NR[hx]!==undefined) rows.push('No-return line: '+NR[hx]+' pts'); else rows.push('No-return line starts at game 8');
   tip.innerHTML=rows.join('<br>'); tip.style.display='block'; const tw=tip.offsetWidth; let lx=X(hx)+12; if(lx+tw>W) lx=X(hx)-tw-12; tip.style.left=Math.max(0,lx)+'px'; tip.style.top=m.t+'px'; } else tip.style.display='none';
@@ -343,7 +347,7 @@ $('hl').addEventListener('input',hll); $('hl').addEventListener('change',()=>run
 $('w').addEventListener('input',wl); $('w').addEventListener('change',()=>run(false));
 $('run').addEventListener('click',()=>run(true));
 const stamp=()=>{const u=new Date(R.updated); return isNaN(u)?'':u.toLocaleString('en-GB',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'});};
-$('chk').addEventListener('click',async()=>{ if(busy) return; const b=$('chk'); b.disabled=true; $('chkmsg').textContent='Checking…';
+$('chk').addEventListener('click',async()=>{ if(busy) return; const b=$('chk'); b.disabled=true; $('chkmsg').textContent='Checking…'; await loadFx();
  try{ const r=await fetch('data/results.json?t='+Date.now(),{cache:'no-store'}); if(!r.ok) throw 0; const n=await r.json();
   const added=n.matches.length-R.matches.length;
   if(n.updated!==R.updated||added){ R=n; setStamps(); $('chkmsg').textContent=(added>0?added+' new result'+(added>1?'s':''):'Results updated')+'. Re-running…'; run(false); }
