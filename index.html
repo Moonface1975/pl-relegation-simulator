@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Premier League relegation simulator</title>
 <meta name="description" content="1,000 simulations of the rest of the Premier League season, updated automatically.">
+<link rel="icon" href="icons/favicon-small.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#121518">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Relegation">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -25,6 +34,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system
 h1,h2,.num{font-family:"Barlow Condensed",system-ui,sans-serif;font-weight:700;line-height:1.05;text-wrap:balance}
 h1{font-size:clamp(32px,5vw,52px);margin:0 0 8px}
 h2{font-size:32px;margin:0 0 12px}
+.brand{display:flex;align-items:center;gap:10px;margin:0 0 14px;font:600 15px/1 Barlow,system-ui,sans-serif;color:var(--mute)}
+.brand img{width:36px;height:36px;border-radius:8px;display:block}
 .sub{color:var(--mute);margin:0;max-width:62ch}
 .top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:start;margin-top:24px}
 .big{font-size:clamp(72px,12vw,132px);color:var(--red);font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.9}
@@ -90,6 +101,7 @@ textarea{width:100%;min-height:130px;padding:10px;border:1px solid var(--line);b
 </head>
 <body>
 <section class="band"><div class="wrap">
+ <div class="brand"><img src="icons/icon.svg" alt="" width="36" height="36">Premier League relegation simulator</div>
  <h1 id="ttl">Will Manchester United go down?</h1>
  <p class="sub" id="sub">Loading the latest results…</p>
  <div class="top">
