@@ -36,7 +36,7 @@ jobs:
       - name: Commit if changed
         id: commit
         run: |
-          if git diff --quiet; then
+          if [ -z "$(git status --porcelain data/)" ]; then
             echo "Nothing new"
             # Scheduled runs with no new results don't republish
             if [ "${{ github.event_name }}" = "schedule" ]; then echo "publish=false" >> "$GITHUB_OUTPUT"; else echo "publish=true" >> "$GITHUB_OUTPUT"; fi
