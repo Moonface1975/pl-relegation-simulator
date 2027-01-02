@@ -2,13 +2,6 @@
  "fixtures": [
   {
    "md": 19,
-   "date": "2027-01-01T20:00:00Z",
-   "status": "TIMED",
-   "home": "Leeds",
-   "away": "Everton"
-  },
-  {
-   "md": 19,
    "date": "2027-01-02T12:30:00Z",
    "status": "TIMED",
    "home": "Brighton",

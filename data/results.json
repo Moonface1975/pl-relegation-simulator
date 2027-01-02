@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T01:59:06Z",
+ "updated": "2027-01-02T10:26:29Z",
  "source": "football-data.org",
  "matches": [
   {
@@ -1441,6 +1441,14 @@
    "away": "Chelsea",
    "hg": 0,
    "ag": 4
+  },
+  {
+   "md": 19,
+   "date": "2027-01-01T20:00:00Z",
+   "home": "Leeds",
+   "away": "Everton",
+   "hg": 3,
+   "ag": 1
   }
  ]
 }
